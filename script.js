@@ -16,7 +16,8 @@
     ucastnici: PREDPONA + 'ucastnici',
     vyjimky: PREDPONA + 'vyjimky',
     losovani: PREDPONA + 'losovani',
-    snih: PREDPONA + 'snih'
+    snih: PREDPONA + 'snih',
+    nejlepsiCas: PREDPONA + 'minihraNejlepsiCas'
   };
 
   const MAX_DELKA_JMENA = 30;
@@ -1881,6 +1882,342 @@
   }
 
   /* ------------------------------------------------------------------------
+     17b) LADOVSKÁ MINIHRA: NAJDI ROZDÍLY
+     Levý obrázek je předloha. Pravý vzniká jejím zkopírováním a v každé hře
+     se na něm náhodně změní 7 z celkové zásoby rozdílů.
+     ------------------------------------------------------------------------ */
+
+  const Minihra = (function () {
+    const POCET_ROZDILU = 7;
+    const KROK_LUPY = 12;
+
+    // Zásoba možných rozdílů: cíl (data-r), druh úpravy a popis pro hráče
+    const ZASOBA = [
+      { cil: 'kour', uprava: 'skryt', popis: 'z komína chaloupky se nekouří' },
+      { cil: 'okno', uprava: 'barva', barva: '#26375f', popis: 'jedno okno chaloupky nesvítí' },
+      { cil: 'hvezda', uprava: 'skryt', popis: 'na nebi chybí velká hvězda' },
+      { cil: 'vrana', uprava: 'skryt', popis: 'z plotu odletěla vrána' },
+      { cil: 'nos', uprava: 'skryt', popis: 'sněhulák přišel o mrkev' },
+      { cil: 'sala', uprava: 'barva', barva: '#2e7a4f', popis: 'sněhulák má zelenou šálu' },
+      { cil: 'cepice', uprava: 'barva', barva: '#2f5aa0', popis: 'sáňkař má modrou čepici' },
+      { cil: 'krizek', uprava: 'skryt', popis: 'na kostelní věži chybí křížek' },
+      { cil: 'hodiny', uprava: 'skryt', popis: 'z kostelní věže zmizely hodiny' },
+      { cil: 'jedlicka', uprava: 'skryt', popis: 'u plotu chybí malá jedlička' },
+      { cil: 'dvere', uprava: 'barva', barva: '#b3141f', popis: 'dveře chaloupky jsou červené' },
+      { cil: 'pes', uprava: 'skryt', popis: 'pejsek utekl' },
+      { cil: 'hrnec', uprava: 'barva', barva: '#b0473a', popis: 'sněhulák má na hlavě červený hrnec' },
+      { cil: 'sane', uprava: 'barva', barva: '#3f6b4a', popis: 'sáně jsou zelené' }
+    ];
+    const TVARY_ROZDIL = ['rozdíl', 'rozdíly', 'rozdílů'];
+
+    const levyRam = $('#minihra-levy-ram');
+    const pravyRam = $('#minihra-pravy-ram');
+    const levySvg = $('#lada-levy');
+    let pravySvg = null;
+
+    const hra = {
+      aktivni: [],     // { definice, stred: {x, y, r} | null, nalezeno }
+      nalezeno: 0,
+      chyby: 0,
+      napovedy: 0,
+      start: 0,
+      konec: 0,
+      casovac: 0,
+      lupa: { x: 300, y: 200 },
+      casovacNapovedy: 0
+    };
+
+    function formatujDobu(sekundy) {
+      const m = Math.floor(sekundy / 60);
+      const s = sekundy % 60;
+      return m + ':' + String(s).padStart(2, '0');
+    }
+
+    function uplynulo() {
+      if (!hra.start) return 0;
+      return Math.floor(((hra.konec || Date.now()) - hra.start) / 1000);
+    }
+
+    function nactiNejlepsi() {
+      const text = nactiZUloziste(KLIC.nejlepsiCas);
+      if (text === null) return null;
+      const cislo = Number(text);
+      if (!Number.isInteger(cislo) || cislo < 1 || cislo > 86400) {
+        smazZUloziste(KLIC.nejlepsiCas);
+        return null;
+      }
+      return cislo;
+    }
+
+    function vykresliStatistiky() {
+      $('#minihra-pocet').textContent = 'Nalezeno ' + hra.nalezeno + ' ze ' + POCET_ROZDILU;
+      $('#minihra-cas').textContent = formatujDobu(uplynulo());
+      $('#minihra-chyby').textContent = String(hra.chyby);
+      $('#minihra-napovedy').textContent = String(hra.napovedy);
+      const nejlepsi = nactiNejlepsi();
+      $('#minihra-nejlepsi').textContent = nejlepsi ? formatujDobu(nejlepsi) : 'zatím žádný';
+    }
+
+    function nastavHlasku(text, druh) {
+      const hlaska = $('#minihra-hlaska');
+      hlaska.textContent = text;
+      hlaska.classList.toggle('minihra__hlaska--uspech', druh === 'uspech');
+      hlaska.classList.toggle('minihra__hlaska--vedle', druh === 'vedle');
+    }
+
+    // Vrstva pro značky (kroužky, křížky, nápovědu) na konci SVG
+    function vrstvaZnacek(svg) {
+      let vrstva = svg.querySelector('.minihra__znacky');
+      if (!vrstva) {
+        vrstva = document.createElementNS(SVG_NS, 'g');
+        vrstva.setAttribute('class', 'minihra__znacky');
+        svg.appendChild(vrstva);
+      }
+      return vrstva;
+    }
+
+    function svgPrvek(nazev, atributy) {
+      const prvek = document.createElementNS(SVG_NS, nazev);
+      Object.keys(atributy).forEach(function (klic) { prvek.setAttribute(klic, String(atributy[klic])); });
+      return prvek;
+    }
+
+    // Střed a poloměr rozdílu v souřadnicích obrázku (počítá se z levé předlohy)
+    function stredRozdilu(polozka) {
+      if (polozka.stred) return polozka.stred;
+      const prvek = levySvg.querySelector('[data-r="' + polozka.definice.cil + '"]');
+      const maticeSvg = levySvg.getScreenCTM();
+      if (!prvek || !maticeSvg) return null;
+      // rámeček prvku na obrazovce převedený zpět do souřadnic obrázku
+      // (funguje i pro <use> a prvky s transformací)
+      const box = prvek.getBoundingClientRect();
+      if (!box.width && !box.height) return null;
+      const prevod = maticeSvg.inverse();
+      const rohy = [[box.left, box.top], [box.right, box.top], [box.left, box.bottom], [box.right, box.bottom]]
+        .map(function (r) { return new DOMPoint(r[0], r[1]).matrixTransform(prevod); });
+      const xs = rohy.map(function (b) { return b.x; });
+      const ys = rohy.map(function (b) { return b.y; });
+      const minX = Math.min.apply(null, xs);
+      const maxX = Math.max.apply(null, xs);
+      const minY = Math.min.apply(null, ys);
+      const maxY = Math.max.apply(null, ys);
+      polozka.stred = {
+        x: (minX + maxX) / 2,
+        y: (minY + maxY) / 2,
+        r: Math.max(20, Math.max(maxX - minX, maxY - minY) / 2 + 8)
+      };
+      return polozka.stred;
+    }
+
+    // Převod bodu na obrazovce do souřadnic obrázku 600 x 400
+    function bodVObrazku(svg, klientX, klientY) {
+      const matice = svg.getScreenCTM();
+      if (!matice) return null;
+      return new DOMPoint(klientX, klientY).matrixTransform(matice.inverse());
+    }
+
+    function zrusNapovedu() {
+      clearTimeout(hra.casovacNapovedy);
+      [levySvg, pravySvg].forEach(function (svg) {
+        if (!svg) return;
+        svg.querySelectorAll('.minihra-napoveda').forEach(function (p) { p.remove(); });
+      });
+    }
+
+    function nakresliKruh(stred) {
+      [levySvg, pravySvg].forEach(function (svg) {
+        const vrstva = vrstvaZnacek(svg);
+        vrstva.appendChild(svgPrvek('circle', { class: 'minihra-kruh minihra-kruh--podklad', cx: stred.x, cy: stred.y, r: stred.r, pathLength: 100 }));
+        vrstva.appendChild(svgPrvek('circle', { class: 'minihra-kruh', cx: stred.x, cy: stred.y, r: stred.r, pathLength: 100 }));
+      });
+    }
+
+    function nakresliVedle(svg, bod) {
+      const krizek = svgPrvek('path', {
+        class: 'minihra-vedle',
+        d: 'M' + (bod.x - 8) + ' ' + (bod.y - 8) + 'l16 16M' + (bod.x + 8) + ' ' + (bod.y - 8) + 'l-16 16'
+      });
+      vrstvaZnacek(svg).appendChild(krizek);
+      setTimeout(function () { krizek.remove(); }, 850);
+    }
+
+    function spustCas() {
+      if (hra.start) return;
+      hra.start = Date.now();
+      hra.casovac = setInterval(vykresliStatistiky, 1000);
+    }
+
+    function zastavCas() {
+      clearInterval(hra.casovac);
+      hra.casovac = 0;
+    }
+
+    function textZbyva(pocet) {
+      return (pocet >= 2 && pocet <= 4 ? 'Zbývají ještě ' : 'Zbývá ještě ') + sPoctem(pocet, TVARY_ROZDIL) + '.';
+    }
+
+    // Vyhodnocení pokusu v bodě obrázku
+    function zkus(bod, svg) {
+      if (!bod || hra.nalezeno === POCET_ROZDILU) return;
+      spustCas();
+      let nejblizsi = null;
+      let nejmensi = Infinity;
+      hra.aktivni.forEach(function (polozka) {
+        if (polozka.nalezeno) return;
+        const stred = stredRozdilu(polozka);
+        if (!stred) return;
+        const vzdalenost = Math.hypot(bod.x - stred.x, bod.y - stred.y);
+        if (vzdalenost <= stred.r && vzdalenost < nejmensi) {
+          nejmensi = vzdalenost;
+          nejblizsi = polozka;
+        }
+      });
+
+      if (!nejblizsi) {
+        // už nalezený rozdíl se za chybu nepočítá
+        const uzNalezeny = hra.aktivni.some(function (polozka) {
+          return polozka.nalezeno && polozka.stred && Math.hypot(bod.x - polozka.stred.x, bod.y - polozka.stred.y) <= polozka.stred.r;
+        });
+        if (uzNalezeny) {
+          nastavHlasku('Tenhle rozdíl už je označený. ' + textZbyva(POCET_ROZDILU - hra.nalezeno), '');
+          return;
+        }
+        hra.chyby++;
+        nakresliVedle(svg, bod);
+        nastavHlasku('Vedle. Tady se obrázky neliší, zkus to jinde.', 'vedle');
+        vykresliStatistiky();
+        return;
+      }
+
+      nejblizsi.nalezeno = true;
+      hra.nalezeno++;
+      zrusNapovedu();
+      nakresliKruh(nejblizsi.stred);
+
+      if (hra.nalezeno === POCET_ROZDILU) {
+        hra.konec = Date.now();
+        zastavCas();
+        const doba = Math.max(1, uplynulo());
+        const nejlepsi = nactiNejlepsi();
+        const rekord = !nejlepsi || doba < nejlepsi;
+        if (rekord) ulozDoUloziste(KLIC.nejlepsiCas, String(doba));
+        levyRam.classList.add('je-hotovo');
+        pravyRam.classList.add('je-hotovo');
+        const text = 'Hotovo! Všech 7 rozdílů je nalezeno za ' + formatujDobu(doba) +
+          (hra.chyby ? ', chybných pokusů: ' + hra.chyby : ' a bez jediného chybného pokusu') + '.' +
+          (rekord ? ' To je nový nejlepší čas!' : '') + ' Poslední rozdíl: ' + nejblizsi.definice.popis + '.';
+        nastavHlasku(text, 'uspech');
+        ukazToast('Všechny rozdíly nalezeny za ' + formatujDobu(doba) + '. Ježíšek by se nestyděl!', 'uspech');
+      } else {
+        nastavHlasku('Správně, ' + nejblizsi.definice.popis + '. ' + textZbyva(POCET_ROZDILU - hra.nalezeno), 'uspech');
+      }
+      vykresliStatistiky();
+    }
+
+    function priKliknuti(udalost, svg) {
+      if (!svg) return;
+      const bod = bodVObrazku(svg, udalost.clientX, udalost.clientY);
+      if (svg === pravySvg && bod) posunLupu(bod.x, bod.y);
+      zkus(bod, svg);
+    }
+
+    function posunLupu(x, y) {
+      hra.lupa.x = Math.min(590, Math.max(10, x));
+      hra.lupa.y = Math.min(390, Math.max(10, y));
+      const lupa = pravySvg && pravySvg.querySelector('.minihra__lupa');
+      if (lupa) lupa.setAttribute('transform', 'translate(' + hra.lupa.x.toFixed(1) + ' ' + hra.lupa.y.toFixed(1) + ')');
+    }
+
+    function priKlavese(udalost) {
+      const krok = udalost.shiftKey ? KROK_LUPY * 3 : KROK_LUPY;
+      const posuny = { ArrowLeft: [-krok, 0], ArrowRight: [krok, 0], ArrowUp: [0, -krok], ArrowDown: [0, krok] };
+      if (posuny[udalost.key]) {
+        udalost.preventDefault();
+        posunLupu(hra.lupa.x + posuny[udalost.key][0], hra.lupa.y + posuny[udalost.key][1]);
+      } else if (udalost.key === 'Enter' || udalost.key === ' ') {
+        udalost.preventDefault();
+        zkus({ x: hra.lupa.x, y: hra.lupa.y }, pravySvg);
+      }
+    }
+
+    function napoveda() {
+      const zbyvajici = hra.aktivni.filter(function (polozka) { return !polozka.nalezeno; });
+      if (!zbyvajici.length) {
+        nastavHlasku('Všechny rozdíly už jsou nalezené. Zkus novou hru.', '');
+        return;
+      }
+      spustCas();
+      zrusNapovedu();
+      const polozka = zbyvajici[nahodnyIndex(zbyvajici.length)];
+      const stred = stredRozdilu(polozka);
+      if (!stred) return;
+      hra.napovedy++;
+      [levySvg, pravySvg].forEach(function (svg) {
+        vrstvaZnacek(svg).appendChild(svgPrvek('circle', { class: 'minihra-napoveda', cx: stred.x, cy: stred.y, r: stred.r + 6 }));
+      });
+      hra.casovacNapovedy = setTimeout(zrusNapovedu, 2600);
+      nastavHlasku('Nápověda: podívej se na místo, které se právě rozblikalo. Klikni do něj a rozdíl se označí.', '');
+      posunLupu(stred.x, stred.y);
+      vykresliStatistiky();
+    }
+
+    // Nová hra: čistá kopie obrázku a náhodný výběr rozdílů
+    function novaHra() {
+      zastavCas();
+      zrusNapovedu();
+      vrstvaZnacek(levySvg).replaceChildren();
+      levyRam.classList.remove('je-hotovo');
+      pravyRam.classList.remove('je-hotovo');
+
+      pravySvg = levySvg.cloneNode(true);
+      pravySvg.removeAttribute('id');
+      pravySvg.setAttribute('aria-label', 'Upravený ladovský obrázek se sedmi rozdíly');
+      vrstvaZnacek(pravySvg).replaceChildren();
+
+      const vyber = zamichej(ZASOBA).slice(0, POCET_ROZDILU);
+      hra.aktivni = vyber.map(function (definice) {
+        const prvek = pravySvg.querySelector('[data-r="' + definice.cil + '"]');
+        if (prvek) {
+          if (definice.uprava === 'skryt') prvek.setAttribute('visibility', 'hidden');
+          else prvek.setAttribute('fill', definice.barva);
+        }
+        return { definice: definice, stred: null, nalezeno: false };
+      });
+
+      // lupa pro ovládání klávesnicí
+      const lupa = svgPrvek('g', { class: 'minihra__lupa' });
+      lupa.appendChild(svgPrvek('circle', { cx: 0, cy: 0, r: 22 }));
+      lupa.appendChild(svgPrvek('circle', { cx: 0, cy: 0, r: 22 }));
+      pravySvg.appendChild(lupa);
+      pravyRam.replaceChildren(pravySvg);
+      posunLupu(300, 200);
+
+      hra.nalezeno = 0;
+      hra.chyby = 0;
+      hra.napovedy = 0;
+      hra.start = 0;
+      hra.konec = 0;
+      nastavHlasku('Nová hra je připravená. Čas se spustí prvním kliknutím do obrázku.', '');
+      vykresliStatistiky();
+    }
+
+    function inicializuj() {
+      if (!levyRam || !pravyRam || !levySvg) return;
+      levyRam.addEventListener('click', function (udalost) { priKliknuti(udalost, levySvg); });
+      pravyRam.addEventListener('click', function (udalost) { priKliknuti(udalost, pravySvg); });
+      pravyRam.addEventListener('keydown', priKlavese);
+      $('#minihra-nova').addEventListener('click', function () {
+        novaHra();
+        ukazToast('Nová hra: vybralo se jiných 7 rozdílů.', 'info');
+      });
+      $('#minihra-napoveda').addEventListener('click', napoveda);
+      novaHra();
+    }
+
+    return { inicializuj: inicializuj };
+  })();
+
+  /* ------------------------------------------------------------------------
      18) VYKRESLENÍ A INICIALIZACE
      ------------------------------------------------------------------------ */
 
@@ -1957,6 +2294,7 @@
     spustOdpocet();
     navesUdalosti();
     vykresliVse();
+    Minihra.inicializuj();
     hlaseni.forEach(function (text) { ukazToast(text, 'varovani'); });
   }
 

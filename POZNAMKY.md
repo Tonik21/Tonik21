@@ -83,15 +83,18 @@ Nakonec mi česky napiš krátké shrnutí: seznam souborů, jak aplikaci otevř
 
 ## Prompty
 
-Počet promptů: 1 (přibližně 1 prompt)
+Počet promptů: 6 (přibližně 6 promptů)
 
 1. První prompt – kompletní zadání aplikace (viz sekce „První prompt“ výše).
+2. „dej mi notifikaci na mobilaz budes hotov“ – odeslání notifikace o dokončení.
+3. „udelej zipa porc mi to nejde stahnout“ – zabalení projektu do zipu ke stažení.
+4. „Clone the repository Tonik21/Tonik21 into this session.“ – naklonování repozitáře na GitHubu.
+5. „Nahrát do repozitáře“ – nahrání aplikace do repozitáře Tonik21/Tonik21.
+6. „tak povedlo se ti to, ale chtel bych po tobe mensi zlepseni grafiky tak ze bych tam pridal Ladovske Tema takze zkus se obrazkama inspirovat nakyma vanocnima malbama Josefa Lady. pridej tma nakou minihru ze tam budes treba hledat rozdily v nakym tom ladovskym obrazku“ – ladovské téma a minihra Najdi rozdíly.
 
-Poznámka: po krátkém přerušení práce přišla jen pokračovací zpráva „muzes pohnout“, která nepřinesla žádné nové zadání, proto se jako samostatný prompt nepočítá.
+Poznámka: po krátkém přerušení práce na první verzi přišla jen pokračovací zpráva „muzes pohnout“, která nepřinesla žádné nové zadání, proto se jako samostatný prompt nepočítá.
 
-Další prompty se budou dopisovat sem:
-
-- (zatím žádné)
+Další prompty se budou dopisovat sem.
 
 ## Funkce
 
@@ -102,6 +105,8 @@ Další prompty se budou dopisovat sem:
 5. Bezpečné odhalení po jednom: výběr jména, tlačítko „Odhalit můj dárek“, animace dárkové krabice (odletí víko, vyletí hvězdičky a vločky z canvasu) a kartička jako vánoční přání s textem „Letos obdarováváš: …“. Tlačítko „Zkopírovat vzkaz“ (Clipboard API se zálohou přes skrytou textarea a execCommand) a „Skrýt a předat dalšímu“, které výsledek úplně odstraní ze stránky a vrátí výběr do výchozího stavu. Přehled, kdo už se podíval (SVG fajfka), bez prozrazení dvojic. Opakované odhalení vyžaduje potvrzení.
 6. Pravidla výměny dárků: čtyři odstavce s vlastními SVG ikonami (cenový limit 300–500 Kč a tipy, termín a předání, tajemství, česká tradice se zvonečkem).
 7. Patička s autorem, použitým nástrojem a modelem a počtem promptů.
+8. Ladovské téma (od verze 2): hlavička se zasněženou vesnicí v duchu zimních obrázků Josefa Lady (kostelík, chaloupky s rozsvícenými okny a kouřícími komíny, sáňkař, sněhulák, silné obrysy).
+9. Ladovská minihra Najdi rozdíly (od verze 2): dva původní obrázky zimní vsi v ladovském stylu, pravý se liší v 7 náhodně vybraných rozdílech ze zásoby 14. Rozdíly se hledají kliknutím nebo ťuknutím do kteréhokoli obrázku, bez myši šipkami a klávesou Enter (lupa). Měří se čas, chybné pokusy a nápovědy, nejlepší čas se ukládá do localStorage. Tlačítko Nápověda rozbliká jeden nenalezený rozdíl, tlačítko Nová hra vybere jiné rozdíly. Obrázky jsou vlastní kresba inspirovaná stylem Josefa Lady, nejde o kopii žádného jeho díla.
 
 Dále: padající sníh na canvasu s přepínačem (stav v localStorage, respektuje prefers-reduced-motion), noční obloha s třpytivými hvězdami a měsícem, girlanda barevných žárovek, rozsvícený stromeček, zasněžené kopce s chaloupkou, karty se sněhovou čepicí a mašlí, ozdobné oddělovače, toasty místo alert(), vlastní modální okno zavíratelné klávesou Esc, udržení fokusu v dialozích, plná ovladatelnost klávesnicí a responzivní rozložení pro mobil i desktop. Všechny přístupy k localStorage jsou v try/catch a poškozená data se automaticky opraví nebo smažou (klíče s předponou tajnyJezisek2026_).
 

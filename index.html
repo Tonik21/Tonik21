@@ -206,6 +206,43 @@
         <circle fill="#ffb3ba" cx="36.2" cy="30.6" r="1"/>
       </symbol>
 
+      <!-- Lupa (minihra) -->
+      <symbol id="i-lupa" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="10" cy="10" r="6.4"/>
+          <path d="M14.8 14.8L21 21"/>
+        </g>
+      </symbol>
+
+      <!-- Sněhulák -->
+      <symbol id="i-snehulak" viewBox="0 0 24 24">
+        <circle fill="currentColor" cx="12" cy="16" r="5.8"/>
+        <circle fill="currentColor" cx="12" cy="7.6" r="3.6"/>
+        <rect style="fill: var(--ikona-klobouk, #2b2620)" x="9.2" y="1.6" width="5.6" height="3.2" rx=".6"/>
+        <path style="fill: var(--ikona-nos, #e8792b)" d="M12 7.8l3.4.9-3.4.8z"/>
+        <circle style="fill: var(--ikona-oci, #2b2620)" cx="11" cy="6.8" r=".6"/>
+        <circle style="fill: var(--ikona-oci, #2b2620)" cx="12.6" cy="6.8" r=".6"/>
+      </symbol>
+
+      <!-- Chaloupka -->
+      <symbol id="i-chaloupka" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M3.5 11.5L12 4l8.5 7.5v9h-17z"/>
+        <path style="fill: var(--ikona-snih, #ffffff)" d="M2 12.2L12 3.2l10 9-1.4 1.3L12 6 3.4 13.5z"/>
+        <rect style="fill: var(--ikona-okno, #ffd36b)" x="6.4" y="13" width="4" height="3.6" rx=".4"/>
+        <rect style="fill: var(--ikona-dvere, #5b3a1e)" x="13.2" y="13.6" width="3.8" height="6.9" rx=".4"/>
+      </symbol>
+
+      <!-- Gradienty pro ladovský obrázek (minihra) -->
+      <linearGradient id="lada-nebe" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#16295a"/>
+        <stop offset=".65" stop-color="#2d4f8f"/>
+        <stop offset="1" stop-color="#5677b4"/>
+      </linearGradient>
+      <linearGradient id="lada-zare-okna" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe58a"/>
+        <stop offset="1" stop-color="#f2b84b"/>
+      </linearGradient>
+
       <!-- Třpyt (čtyřcípá hvězdička) -->
       <symbol id="i-trpyt" viewBox="0 0 24 24">
         <path fill="currentColor" d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5-.6-5.6-4.9-9.9-10.5-10.5C7.1 11.4 11.4 7.1 12 1.5z"/>
@@ -424,57 +461,102 @@
           <li><a href="#vyjimky"><span class="kroky__cislo">2</span>Výjimky</a></li>
           <li><a href="#losovani"><span class="kroky__cislo">3</span>Losování</a></li>
           <li><a href="#odhaleni"><span class="kroky__cislo">4</span>Odhalení</a></li>
-          <li><a href="#pravidla"><span class="kroky__cislo">5</span>Pravidla</a></li>
+          <li><a href="#minihra"><span class="kroky__cislo">5</span>Minihra</a></li>
+          <li><a href="#pravidla"><span class="kroky__cislo">6</span>Pravidla</a></li>
         </ol>
       </nav>
 
-      <!-- Zasněžené kopce s chaloupkou a jedličkami -->
+      <!-- Zasněžené kopce: ladovská vesnice s kostelíkem, chaloupkami, sáňkařem a sněhulákem -->
       <svg class="kopce" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="kopec-daleky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#9fb8d9"/>
-            <stop offset="1" stop-color="#6d8bb6"/>
+            <stop offset="0" stop-color="#a9c0e0"/>
+            <stop offset="1" stop-color="#7393c0"/>
           </linearGradient>
           <linearGradient id="kopec-stredni" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#ffffff"/>
-            <stop offset="1" stop-color="#cddcef"/>
+            <stop offset="1" stop-color="#d3e0f1"/>
           </linearGradient>
           <linearGradient id="kopec-predni" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#dfe9f6"/>
-            <stop offset="1" stop-color="#b7cbe6"/>
+            <stop offset="0" stop-color="#eef3fb"/>
+            <stop offset="1" stop-color="#c3d4eb"/>
           </linearGradient>
         </defs>
-        <path d="M0 120C120 80 220 70 340 96s220 30 330 2 220-58 360-36 230 40 410 8V220H0z" fill="url(#kopec-daleky)" opacity=".75"/>
-        <!-- jedličky na vzdáleném kopci -->
-        <g fill="#2a5a45" opacity=".75">
-          <path d="M240 96l9 18h-5l8 14h-24l8-14h-5z"/>
-          <path d="M262 92l11 22h-6l10 17h-30l10-17h-6z"/>
-          <path d="M1060 84l9 18h-5l8 14h-24l8-14h-5z"/>
-          <path d="M1084 80l11 22h-6l10 17h-30l10-17h-6z"/>
-          <path d="M1108 88l8 16h-4l7 12h-22l7-12h-4z"/>
+        <g stroke="#13213f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <!-- vzdálený kopec s kostelíkem -->
+          <path d="M0 120C120 80 220 70 340 96s220 30 330 2 220-58 360-36 230 40 410 8V220H0z" fill="url(#kopec-daleky)"/>
+          <g transform="translate(1000 52)">
+            <rect x="0" y="22" width="40" height="28" fill="#f1ead8"/>
+            <path d="M-5 25L20 8l25 17z" fill="#9c3d33"/>
+            <path d="M-4 24Q20 3 44 24q-12-5-24-6-12 1-24 6z" fill="#ffffff"/>
+            <rect x="13" y="-6" width="14" height="34" fill="#f1ead8"/>
+            <path d="M13-6q0-12 7-15 7 3 7 15z" fill="#3f6b4a"/>
+            <path d="M20-21v-10M16-27h8" fill="none"/>
+            <rect class="okenko" x="17" y="4" width="6" height="9" rx="3" fill="#ffd36b"/>
+            <rect class="okenko" x="4" y="32" width="6" height="9" rx="3" fill="#ffd36b"/>
+            <rect class="okenko" x="30" y="32" width="6" height="9" rx="3" fill="#ffd36b"/>
+          </g>
+          <g fill="#2a5a45">
+            <path d="M240 96l9 18h-5l8 14h-24l8-14h-5z"/>
+            <path d="M262 92l11 22h-6l10 17h-30l10-17h-6z"/>
+            <path d="M1060 84l9 18h-5l8 14h-24l8-14h-5z"/>
+            <path d="M1084 80l11 22h-6l10 17h-30l10-17h-6z"/>
+          </g>
+
+          <!-- střední kopec s chaloupkami -->
+          <path d="M0 150c150-40 300-46 450-20s260 34 400 4 290-50 420-26c70 13 120 22 170 24V220H0z" fill="url(#kopec-stredni)"/>
+          <g transform="translate(330 104)">
+            <path d="M0 26L26 4l26 22v26H0z" fill="#e9d3a3"/>
+            <path d="M-6 28L26 0l32 28-4 3L26 7-2 31z" fill="#ffffff"/>
+            <rect x="34" y="2" width="7" height="14" fill="#9c3d33"/>
+            <rect class="okenko" x="8" y="30" width="12" height="11" rx="1.5" fill="#ffd36b"/>
+            <rect x="30" y="32" width="12" height="20" rx="1.5" fill="#3f6b4a"/>
+          </g>
+          <g transform="translate(560 98)">
+            <rect x="0" y="14" width="60" height="30" fill="#e9d3a3"/>
+            <path d="M-6 18L30-6l36 24z" fill="#7a4b2a"/>
+            <path d="M-9 20q5-10 17-11L30-8l22 17q12 1 17 11-10-5-19-2-10-4-20-1-10-3-20 1-9-4-19 2z" fill="#ffffff"/>
+            <rect x="44" y="-6" width="8" height="12" fill="#9c3d33"/>
+            <g fill="#d5dceb" stroke="#7d8aa3" stroke-width="1.4">
+              <circle cx="48" cy="-12" r="3"/><circle cx="51" cy="-20" r="4"/><circle cx="47" cy="-30" r="5"/>
+            </g>
+            <rect class="okenko" x="8" y="22" width="12" height="11" rx="1" fill="#ffd36b"/>
+            <rect class="okenko" x="40" y="22" width="12" height="11" rx="1" fill="#ffd36b"/>
+            <rect x="24" y="24" width="10" height="20" fill="#3f6b4a"/>
+          </g>
+          <g transform="translate(660 112) scale(.72)">
+            <rect x="0" y="14" width="60" height="30" fill="#efe0bd"/>
+            <path d="M-6 18L30-6l36 24z" fill="#9c3d33"/>
+            <path d="M-9 20q5-10 17-11L30-8l22 17q12 1 17 11-10-5-19-2-10-4-20-1-10-3-20 1-9-4-19 2z" fill="#ffffff"/>
+            <rect class="okenko" x="10" y="22" width="14" height="12" rx="1" fill="#ffd36b"/>
+            <rect class="okenko" x="36" y="22" width="14" height="12" rx="1" fill="#ffd36b"/>
+          </g>
+          <g fill="#1f5d39">
+            <path d="M900 102l12 24h-7l11 19h-32l11-19h-7z"/>
+            <path d="M928 110l9 18h-5l8 14h-24l8-14h-5z"/>
+            <path d="M120 128l10 20h-6l9 16h-26l9-16h-6z"/>
+          </g>
+
+          <!-- přední kopec se sáňkařem a sněhulákem -->
+          <path d="M0 186c200-30 420-34 640-12s420 22 560 4 200-18 240-14V220H0z" fill="url(#kopec-predni)"/>
+          <g transform="translate(468 150)">
+            <path d="M0 26h40q6 0 6-6" fill="none" stroke="#5b3a1e" stroke-width="2.6"/>
+            <rect x="4" y="17" width="32" height="6" fill="#b0473a"/>
+            <path d="M10 18q-1-14 8-16 9 2 8 16z" fill="#2f5aa0"/>
+            <circle cx="18" cy="-3" r="6" fill="#f3c9a8"/>
+            <path d="M12-4q1-9 6-9 6 0 7 9z" fill="#c8162a"/>
+            <circle cx="18" cy="-14" r="2.2" fill="#ffffff"/>
+            <path d="M25 16l11 3" fill="none" stroke-width="3"/>
+          </g>
+          <g transform="translate(980 140)">
+            <circle cx="0" cy="40" r="12" fill="#ffffff"/>
+            <circle cx="0" cy="22" r="9" fill="#ffffff"/>
+            <circle cx="0" cy="8" r="6.5" fill="#ffffff"/>
+            <rect x="-6" y="-4" width="12" height="7" fill="#2b2620"/>
+            <path d="M0 9l9 2-9 1z" fill="#e8792b" stroke-width="1.2"/>
+            <path d="M-7 15q7 4 14 0" fill="none" stroke="#c8162a" stroke-width="3"/>
+          </g>
         </g>
-        <path d="M0 150c150-40 300-46 450-20s260 34 400 4 290-50 420-26c70 13 120 22 170 24V220H0z" fill="url(#kopec-stredni)"/>
-        <!-- chaloupka s rozsvíceným okénkem -->
-        <g transform="translate(330 104)">
-          <path d="M0 26L26 4l26 22v26H0z" fill="#6b3b22"/>
-          <path d="M-6 28L26 0l32 28-4 3L26 7 -2 31z" fill="#fdfdff"/>
-          <rect x="34" y="2" width="7" height="14" fill="#5a3220"/>
-          <rect x="33" y="0" width="9" height="4" rx="1.5" fill="#fdfdff"/>
-          <rect class="okenko" x="8" y="30" width="12" height="11" rx="1.5" fill="#ffd36b"/>
-          <rect x="30" y="32" width="12" height="20" rx="1.5" fill="#3d2214"/>
-          <path d="M14 30v11M8 35.5h12" stroke="#6b3b22" stroke-width="1.4"/>
-        </g>
-        <g fill="#1f5d39">
-          <path d="M900 102l12 24h-7l11 19h-32l11-19h-7z"/>
-          <path d="M928 110l9 18h-5l8 14h-24l8-14h-5z"/>
-          <path d="M120 128l10 20h-6l9 16h-26l9-16h-6z"/>
-        </g>
-        <g fill="#fdfdff">
-          <path d="M900 102l5.5 11c-2 1.5-4 0-5.5 1.2-1.5-1.2-3.5.3-5.5-1.2z"/>
-          <path d="M928 110l4 8c-1.5 1-3 0-4 .8-1-.8-2.5.2-4-.8z"/>
-          <path d="M120 128l4.6 9.2c-1.7 1.2-3.3 0-4.6 1-1.3-1-2.9.2-4.6-1z"/>
-        </g>
-        <path d="M0 186c200-30 420-34 640-12s420 22 560 4 200-18 240-14V220H0z" fill="url(#kopec-predni)"/>
         <!-- spodní vlna splývá s pozadím stránky -->
         <path d="M0 206c240-14 480-16 720-6s480 10 720-2V220H0z" fill="#0f2140"/>
       </svg>
@@ -655,7 +737,214 @@
         <svg class="oddelovac__vetev oddelovac__vetev--prava" focusable="false"><use href="#i-vetvicka"/></svg>
       </div>
 
-      <!-- ---------- 5) PRAVIDLA ---------- -->
+      <!-- ---------- 5) LADOVSKÁ MINIHRA: NAJDI ROZDÍLY ---------- -->
+      <section class="karta karta--minihra" id="minihra" aria-labelledby="nadpis-minihra">
+        <span class="karta__cepice" aria-hidden="true"></span>
+        <svg class="karta__masle" aria-hidden="true" focusable="false"><use href="#i-masle"/></svg>
+        <div class="karta__hlava">
+          <span class="karta__ikona karta__ikona--zelena" aria-hidden="true"><svg focusable="false"><use href="#i-lupa"/></svg></span>
+          <div class="karta__titulky">
+            <p class="karta__krok">Ladovská minihra</p>
+            <h2 class="karta__nadpis" id="nadpis-minihra">Najdi rozdíly</h2>
+          </div>
+          <p class="karta__odznak" id="minihra-pocet">Nalezeno 0 ze 7</p>
+        </div>
+        <p class="karta__popis">Zimní večer na vsi, jak by ho mohl namalovat Josef Lada. Pravý obrázek se od levého liší v sedmi drobnostech. Klikni nebo ťukni na rozdíl v kterémkoli z obrázků. Bez myši: přejdi klávesou Tab na pravý obrázek, šipkami posouvej lupu a rozdíl označ klávesou Enter.</p>
+
+        <div class="minihra__obrazy">
+          <figure class="minihra__obraz">
+            <div class="minihra__ram" id="minihra-levy-ram">
+              <svg class="minihra__svg" id="lada-levy" viewBox="0 0 600 400" role="img" aria-label="Originální ladovský obrázek: zasněžená vesnice za večera s kostelíkem, chaloupkami, sněhulákem, sáňkařem a pejskem" focusable="false">
+                <g stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- večerní obloha -->
+                  <rect x="0" y="0" width="600" height="400" fill="url(#lada-nebe)" stroke="none"/>
+                  <g fill="#ffffff" stroke="none" opacity=".85">
+                    <circle cx="40" cy="140" r="2"/><circle cx="130" cy="30" r="1.6"/><circle cx="255" cy="110" r="2"/>
+                    <circle cx="330" cy="80" r="1.5"/><circle cx="420" cy="20" r="2"/><circle cx="560" cy="120" r="1.8"/>
+                    <circle cx="510" cy="45" r="1.5"/><circle cx="20" cy="40" r="1.6"/><circle cx="360" cy="140" r="1.7"/>
+                  </g>
+                  <!-- měsíc -->
+                  <path d="M92 30a32 32 0 1 0 26 50 26 26 0 1 1-26-50z" fill="#f7e7a1"/>
+                  <!-- hvězdy -->
+                  <use href="#i-hvezda" x="196" y="30" width="28" height="28" style="color:#f6d66b" stroke-width="1.6" data-r="hvezda"/>
+                  <use href="#i-hvezda" x="290" y="18" width="20" height="20" style="color:#f6d66b" stroke-width="1.8"/>
+                  <use href="#i-hvezda" x="372" y="50" width="22" height="22" style="color:#f6d66b" stroke-width="1.8"/>
+                  <use href="#i-hvezda" x="530" y="64" width="20" height="20" style="color:#f6d66b" stroke-width="1.8"/>
+                  <use href="#i-hvezda" x="150" y="96" width="14" height="14" style="color:#f6d66b" stroke-width="2"/>
+
+                  <!-- vzdálený kopec -->
+                  <path d="M0 210C80 170 160 175 230 195s130-35 220-45c70-7 120 15 150 25V400H0z" fill="#e3ebf7"/>
+
+                  <!-- kostelík -->
+                  <rect x="440" y="118" width="52" height="40" fill="#f6f0e2"/>
+                  <path d="M434 122l32-24 32 24z" fill="#b0473a"/>
+                  <path d="M437 121q29-27 58 0-14-6-29-7-15 1-29 7z" fill="#ffffff"/>
+                  <rect x="455" y="72" width="22" height="52" fill="#f6f0e2"/>
+                  <path d="M455 72q0-18 11-22 11 4 11 22z" fill="#3f6b4a"/>
+                  <path d="M466 50V34M460 41h12" fill="none" data-r="krizek"/>
+                  <g data-r="hodiny">
+                    <circle cx="466" cy="86" r="6.5" fill="#f6d66b"/>
+                    <path d="M466 86v-4M466 86h3" fill="none" stroke-width="1.6"/>
+                  </g>
+                  <rect x="461" y="98" width="10" height="14" rx="5" fill="url(#lada-zare-okna)"/>
+                  <rect x="444" y="130" width="8" height="13" rx="4" fill="url(#lada-zare-okna)"/>
+                  <rect x="481" y="130" width="8" height="13" rx="4" fill="url(#lada-zare-okna)"/>
+                  <rect x="461" y="140" width="10" height="18" fill="#6b3b22"/>
+
+                  <!-- střední kopec -->
+                  <path d="M0 262c90-35 170-30 250-12s170-15 270-22c40-2 65 4 80 8V400H0z" fill="#f4f8ff"/>
+
+                  <!-- velká jedle vlevo -->
+                  <rect x="36" y="256" width="9" height="12" fill="#6b3b22"/>
+                  <path d="M40 168l18 30h-8l16 28h-10l18 32H6l18-32H14l16-28h-8z" fill="#2f5d3a"/>
+                  <path d="M40 168l7 12q-7 4-14 0zM22 198q8 5 18 0 9 5 18 0M14 226q13 6 26 0 13 6 26 0" fill="#ffffff" stroke-width="1.8"/>
+
+                  <!-- chaloupka -->
+                  <rect x="92" y="206" width="138" height="60" fill="#e9d3a3"/>
+                  <path d="M92 222h138M92 238h138M92 254h138" fill="none" stroke="#a8865a" stroke-width="1.2"/>
+                  <path d="M78 210l82-52 82 52z" fill="#7a4b2a"/>
+                  <rect x="196" y="160" width="16" height="32" fill="#b0473a"/>
+                  <path d="M193 163q11-11 22 0z" fill="#ffffff"/>
+                  <path d="M72 213q8-17 28-21l60-42 62 42q22 4 26 21-12-6-22-2-12-6-22-1-14-6-26-1-14-6-26-1-14-5-26 1-12-5-24 1-12-5-26 3z" fill="#ffffff"/>
+                  <g fill="#d5dceb" stroke="#7d8aa3" stroke-width="1.8" data-r="kour">
+                    <circle cx="205" cy="146" r="6"/>
+                    <circle cx="211" cy="131" r="8"/>
+                    <circle cx="204" cy="114" r="10"/>
+                    <circle cx="214" cy="95" r="12"/>
+                  </g>
+                  <rect x="106" y="220" width="30" height="27" fill="url(#lada-zare-okna)" data-r="okno"/>
+                  <path d="M121 220v27M106 233.5h30" fill="none" stroke-width="2"/>
+                  <rect x="188" y="220" width="30" height="27" fill="url(#lada-zare-okna)"/>
+                  <path d="M203 220v27M188 233.5h30" fill="none" stroke-width="2"/>
+                  <rect x="149" y="222" width="27" height="44" fill="#3f6b4a" data-r="dvere"/>
+                  <circle cx="170" cy="245" r="2" fill="#f6d66b" stroke-width="1.2"/>
+
+                  <!-- plot s vránou -->
+                  <path d="M236 262h96M236 276h96" fill="none" stroke-width="2.4"/>
+                  <g fill="#b98d5a">
+                    <rect x="242" y="252" width="7" height="32"/>
+                    <rect x="260" y="252" width="7" height="32"/>
+                    <rect x="278" y="252" width="7" height="32"/>
+                    <rect x="296" y="252" width="7" height="32"/>
+                    <rect x="314" y="252" width="7" height="32"/>
+                  </g>
+                  <g fill="#ffffff" stroke-width="1.6">
+                    <path d="M241 253q4-6 9 0z"/><path d="M259 253q4-6 9 0z"/><path d="M277 253q4-6 9 0z"/>
+                    <path d="M295 253q4-6 9 0z"/><path d="M313 253q4-6 9 0z"/>
+                  </g>
+                  <g data-r="vrana">
+                    <path d="M292 244l-9 3 9 3z" fill="#2b2620"/>
+                    <ellipse cx="300" cy="243" rx="10" ry="6.5" fill="#2b2620"/>
+                    <circle cx="310" cy="237" r="4.6" fill="#2b2620"/>
+                    <path d="M314 236l6 1.5-6 2z" fill="#e0a030" stroke-width="1.2"/>
+                    <circle cx="311" cy="236" r="1" fill="#ffffff" stroke="none"/>
+                  </g>
+
+                  <!-- malá jedlička -->
+                  <g data-r="jedlicka">
+                    <rect x="368" y="250" width="7" height="10" fill="#6b3b22"/>
+                    <path d="M372 210l13 20h-6l13 22h-40l13-22h-6z" fill="#2f5d3a"/>
+                    <path d="M372 210l5 8q-5 3-10 0z" fill="#ffffff" stroke-width="1.6"/>
+                  </g>
+
+                  <!-- druhá chaloupka -->
+                  <rect x="505" y="238" width="64" height="40" fill="#efe0bd"/>
+                  <path d="M497 242l40-30 40 30z" fill="#b0473a"/>
+                  <path d="M494 244q4-11 16-12l27-22 27 22q12 1 16 12-10-5-18-1-9-5-18-1-9-5-18-1-9-5-18 1-8-4-14 3z" fill="#ffffff"/>
+                  <rect x="514" y="250" width="17" height="15" fill="url(#lada-zare-okna)"/>
+                  <rect x="543" y="250" width="17" height="15" fill="url(#lada-zare-okna)"/>
+                  <path d="M522.5 250v15M551.5 250v15" fill="none" stroke-width="1.8"/>
+
+                  <!-- jedle vpravo -->
+                  <path d="M588 196l16 28h-7l15 28h-48l15-28h-7z" fill="#2f5d3a"/>
+                  <path d="M588 196l6 10q-6 3-12 0z" fill="#ffffff" stroke-width="1.6"/>
+
+                  <!-- přední zasněžená pláň -->
+                  <path d="M0 300c110-15 220-10 320 5s200-5 280-13V400H0z" fill="#ffffff"/>
+                  <path d="M40 360q60-16 140-4M300 350q70-12 150 2M470 330q50-8 110-2" fill="none" stroke="#c9d7ec" stroke-width="3"/>
+
+                  <!-- sáňkař -->
+                  <path d="M66 330h62q9 0 9-9" fill="none" stroke="#5b3a1e" stroke-width="3"/>
+                  <path d="M76 330v-6M118 330v-6" fill="none" stroke="#5b3a1e" stroke-width="2.4"/>
+                  <rect x="72" y="315" width="52" height="9" rx="2" fill="#b0473a" data-r="sane"/>
+                  <path d="M86 316q-2-24 14-28 16 4 14 28z" fill="#2f5aa0"/>
+                  <path d="M112 312l18 6" fill="none" stroke-width="5"/>
+                  <circle cx="100" cy="280" r="9.5" fill="#f3c9a8"/>
+                  <circle cx="97" cy="280" r="1.1" fill="#2b2620" stroke="none"/>
+                  <circle cx="104" cy="280" r="1.1" fill="#2b2620" stroke="none"/>
+                  <path d="M89 279q2-15 11-15 10 0 12 15z" fill="#c8162a" data-r="cepice"/>
+                  <circle cx="101" cy="262" r="3.6" fill="#ffffff"/>
+                  <path d="M92 291q8 4 16 0" fill="none" stroke="#f6d66b" stroke-width="3.4"/>
+
+                  <!-- pejsek -->
+                  <g data-r="pes">
+                    <path d="M325 318q-9-7-5-15" fill="none" stroke-width="2.6"/>
+                    <path d="M332 325l-4 10M348 326l3 9M340 326l-1 10" fill="none" stroke-width="2.6"/>
+                    <ellipse cx="340" cy="320" rx="16" ry="8.5" fill="#a0632e"/>
+                    <circle cx="357" cy="311" r="7.5" fill="#a0632e"/>
+                    <path d="M352 306l-4-8 8 4z" fill="#6b3b22"/>
+                    <circle cx="364" cy="312" r="1.6" fill="#2b2620" stroke="none"/>
+                    <circle cx="358" cy="309" r="1" fill="#2b2620" stroke="none"/>
+                  </g>
+
+                  <!-- sněhulák -->
+                  <circle cx="430" cy="318" r="25" fill="#ffffff"/>
+                  <circle cx="430" cy="284" r="18" fill="#ffffff"/>
+                  <circle cx="430" cy="257" r="13" fill="#ffffff"/>
+                  <path d="M446 300l26-58" fill="none" stroke="#6b3b22" stroke-width="3.2"/>
+                  <path d="M466 244l14-8 2 15z" fill="#d8b26a" stroke-width="1.8"/>
+                  <circle cx="425.5" cy="253" r="1.9" fill="#2b2620" stroke="none"/>
+                  <circle cx="434.5" cy="253" r="1.9" fill="#2b2620" stroke="none"/>
+                  <circle cx="430" cy="280" r="2.2" fill="#2b2620" stroke="none"/>
+                  <circle cx="430" cy="291" r="2.2" fill="#2b2620" stroke="none"/>
+                  <path d="M430 257l17 3.5-17 3z" fill="#e8792b" stroke-width="1.6" data-r="nos"/>
+                  <g fill="#c8162a" data-r="sala">
+                    <path d="M417 266q13 7 26 0l1 6q-14 8-28 0z"/>
+                    <path d="M435 272l4 18 7-2-4-17z"/>
+                  </g>
+                  <rect x="418" y="229" width="24" height="17" rx="2" fill="#6e7f96" data-r="hrnec"/>
+                  <path d="M414 246h32" fill="none" stroke-width="3"/>
+                  <path d="M442 234q7 0 7 5" fill="none" stroke-width="2"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="minihra__popisek">Originál</figcaption>
+          </figure>
+          <figure class="minihra__obraz">
+            <div class="minihra__ram minihra__ram--hraci" id="minihra-pravy-ram" tabindex="0" role="application" aria-label="Upravený ladovský obrázek. Šipkami posouvej lupu, klávesou Enter označ rozdíl." aria-describedby="minihra-hlaska"></div>
+            <figcaption class="minihra__popisek">Najdi 7 rozdílů</figcaption>
+          </figure>
+        </div>
+
+        <div class="minihra__panel">
+          <dl class="minihra__statistiky">
+            <div><dt>Čas</dt><dd id="minihra-cas">0:00</dd></div>
+            <div><dt>Chybné pokusy</dt><dd id="minihra-chyby">0</dd></div>
+            <div><dt>Nápovědy</dt><dd id="minihra-napovedy">0</dd></div>
+            <div><dt>Nejlepší čas</dt><dd id="minihra-nejlepsi">zatím žádný</dd></div>
+          </dl>
+          <div class="minihra__akce">
+            <button type="button" class="tlacitko tlacitko--vedlejsi" id="minihra-napoveda">
+              <svg aria-hidden="true" focusable="false"><use href="#i-lupa"/></svg>
+              <span>Nápověda</span>
+            </button>
+            <button type="button" class="tlacitko tlacitko--zelene" id="minihra-nova">
+              <svg aria-hidden="true" focusable="false"><use href="#i-snehulak"/></svg>
+              <span>Nová hra</span>
+            </button>
+          </div>
+        </div>
+        <p class="minihra__hlaska" id="minihra-hlaska" aria-live="polite">Hra je připravená. Čas se spustí prvním kliknutím do obrázku.</p>
+        <p class="minihra__poznamka">Obrázek je původní kresba inspirovaná zimními a vánočními malbami Josefa Lady, nejde o kopii žádného jeho díla. Při každé nové hře se vybere jiných sedm rozdílů.</p>
+      </section>
+
+      <div class="oddelovac" aria-hidden="true">
+        <svg class="oddelovac__vetev" focusable="false"><use href="#i-vetvicka"/></svg>
+        <svg class="oddelovac__stred oddelovac__stred--snehulak" focusable="false"><use href="#i-snehulak"/></svg>
+        <svg class="oddelovac__vetev oddelovac__vetev--prava" focusable="false"><use href="#i-vetvicka"/></svg>
+      </div>
+
+      <!-- ---------- 6) PRAVIDLA ---------- -->
       <section class="karta karta--pravidla" id="pravidla" aria-labelledby="nadpis-pravidla">
         <span class="karta__cepice" aria-hidden="true"></span>
         <svg class="karta__masle" aria-hidden="true" focusable="false"><use href="#i-masle"/></svg>
@@ -709,7 +998,7 @@
       </div>
       <p class="paticka__autor">&copy; 2026 Antonín Kordík</p>
       <p>Vytvořeno pomocí AI: Claude Code (cloudové prostředí claude.ai/code), model Claude Opus 5.5 (claude-opus-5-5)</p>
-      <p>Počet promptů: přibližně 1 prompt</p>
+      <p>Počet promptů: přibližně 6 promptů</p>
     </footer>
   </div>
 

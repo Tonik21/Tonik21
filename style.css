@@ -2071,6 +2071,229 @@ svg {
   opacity: 0;
 }
 
+/* ---------- 20b) Ladovská minihra: najdi rozdíly ---------- */
+.minihra__obrazy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.3rem;
+}
+
+.minihra__obraz {
+  margin: 0;
+}
+
+/* dřevěný rám jako u obrázku na zdi selské světnice */
+.minihra__ram {
+  position: relative;
+  overflow: hidden;
+  border: 8px solid #6b4423;
+  border-radius: 6px;
+  background: #16295a;
+  line-height: 0;
+  cursor: crosshair;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 0 0 2px #3e2614, 0 12px 24px rgba(60, 35, 10, .35);
+  transition: box-shadow .4s ease;
+}
+
+/* zlatá linka uvnitř rámu */
+.minihra__ram::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 3px #e9c98a, inset 0 0 0 4px rgba(62, 38, 20, .6);
+  pointer-events: none;
+}
+
+.minihra__ram:focus-visible {
+  outline: 3px solid var(--fokus-tmavy);
+  outline-offset: 5px;
+}
+
+.minihra__ram.je-hotovo {
+  box-shadow: 0 0 0 2px #3e2614, 0 0 0 7px rgba(243, 210, 122, .7), 0 12px 30px rgba(212, 166, 58, .45);
+}
+
+.minihra__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.minihra__popisek {
+  margin-top: .55rem;
+  color: var(--jedle-tmava);
+  font-family: var(--pismo-nadpis);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.minihra__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.3rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--smetana-okraj);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf8, #f8efd9);
+}
+
+.minihra__statistiky {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.8rem;
+  margin: 0;
+}
+
+.minihra__statistiky dt {
+  color: var(--text-jemny);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.minihra__statistiky dd {
+  margin: 0;
+  color: var(--cervena-tmava);
+  font-family: var(--pismo-nadpis);
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.minihra__akce {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.minihra__hlaska {
+  margin-top: 1rem;
+  padding: .85rem 1.1rem;
+  border-left: 5px solid var(--zlata);
+  border-radius: 10px;
+  background: #fff8e1;
+  color: #5a3d06;
+  font-weight: 600;
+}
+
+.minihra__hlaska--uspech {
+  border-left-color: var(--jedle);
+  background: #eef7f1;
+  color: var(--jedle-tmava);
+}
+
+.minihra__hlaska--vedle {
+  border-left-color: var(--cervena);
+  background: #fff0f1;
+  color: #7a0c15;
+}
+
+.minihra__poznamka {
+  margin-top: .8rem;
+  color: var(--text-jemny);
+  font-size: .86rem;
+  font-style: italic;
+}
+
+/* značky kreslené do SVG obrázků */
+.minihra-kruh {
+  fill: none;
+  stroke: #d62839;
+  stroke-width: 4.5;
+  stroke-dasharray: 100;
+  animation: kreslitKruh .55s ease-out both;
+}
+
+.minihra-kruh--podklad {
+  stroke: #ffffff;
+  stroke-width: 9;
+  opacity: .9;
+}
+
+@keyframes kreslitKruh {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.minihra-vedle {
+  fill: none;
+  stroke: #d62839;
+  stroke-width: 4;
+  stroke-linecap: round;
+  animation: vedle .8s ease-out forwards;
+}
+
+@keyframes vedle {
+  0% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.minihra-napoveda {
+  fill: rgba(246, 214, 107, .22);
+  stroke: #f6d66b;
+  stroke-width: 3.5;
+  stroke-dasharray: 7 6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: napoveda 1s ease-in-out infinite;
+}
+
+@keyframes napoveda {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: .6; }
+}
+
+/* lupa pro ovládání klávesnicí */
+.minihra__lupa {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.minihra__ram:focus .minihra__lupa {
+  opacity: 1;
+}
+
+.minihra__lupa circle:first-child {
+  fill: rgba(255, 255, 255, .14);
+  stroke: #2b2620;
+  stroke-width: 6;
+}
+
+.minihra__lupa circle:last-child {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.oddelovac__stred--snehulak {
+  color: #f4f8ff;
+  --ikona-oci: #2b2620;
+  filter: drop-shadow(0 0 8px rgba(200, 225, 255, .6));
+}
+
+@media (max-width: 720px) {
+  .minihra__obrazy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .minihra__akce,
+  .minihra__akce .tlacitko {
+    width: 100%;
+  }
+}
+
 /* ---------- 21) Responzivita ---------- */
 @media (max-width: 880px) {
   .hlavicka__obsah {
