@@ -83,7 +83,7 @@ Nakonec mi česky napiš krátké shrnutí: seznam souborů, jak aplikaci otevř
 
 ## Prompty
 
-Počet promptů: 6 (přibližně 6 promptů)
+Počet promptů: 8 (přibližně 8 promptů)
 
 1. První prompt – kompletní zadání aplikace (viz sekce „První prompt“ výše).
 2. „dej mi notifikaci na mobilaz budes hotov“ – odeslání notifikace o dokončení.
@@ -91,6 +91,8 @@ Počet promptů: 6 (přibližně 6 promptů)
 4. „Clone the repository Tonik21/Tonik21 into this session.“ – naklonování repozitáře na GitHubu.
 5. „Nahrát do repozitáře“ – nahrání aplikace do repozitáře Tonik21/Tonik21.
 6. „tak povedlo se ti to, ale chtel bych po tobe mensi zlepseni grafiky tak ze bych tam pridal Ladovske Tema takze zkus se obrazkama inspirovat nakyma vanocnima malbama Josefa Lady. pridej tma nakou minihru ze tam budes treba hledat rozdily v nakym tom ladovskym obrazku“ – ladovské téma a minihra Najdi rozdíly.
+7. „udelej zase zipa at si to muzu stahnout“ – nový zip ke stažení.
+8. „takze... zklamals me ted po tbe budu chtit aby ses zbavil toho odpornyho stromu a prestal delat takhlew hnsuny svgcka chci to vic slopovksy a chtelo by to jeste nakou vtipnou background animaci treba jak tam ten kluk jede na sanich a sni ho ledni medved pak jak tam je yetti nebo neco a smaz ty rozdily omlouvam se“ – odstranění stromečku a minihry, poctivější ladovská kresba a vtipná animace v pozadí. (Na doplňující otázku, co znamená „slopovsky“, přišla odpověď „Víc jako Lada“.)
 
 Poznámka: po krátkém přerušení práce na první verzi přišla jen pokračovací zpráva „muzes pohnout“, která nepřinesla žádné nové zadání, proto se jako samostatný prompt nepočítá.
 
@@ -105,10 +107,10 @@ Další prompty se budou dopisovat sem.
 5. Bezpečné odhalení po jednom: výběr jména, tlačítko „Odhalit můj dárek“, animace dárkové krabice (odletí víko, vyletí hvězdičky a vločky z canvasu) a kartička jako vánoční přání s textem „Letos obdarováváš: …“. Tlačítko „Zkopírovat vzkaz“ (Clipboard API se zálohou přes skrytou textarea a execCommand) a „Skrýt a předat dalšímu“, které výsledek úplně odstraní ze stránky a vrátí výběr do výchozího stavu. Přehled, kdo už se podíval (SVG fajfka), bez prozrazení dvojic. Opakované odhalení vyžaduje potvrzení.
 6. Pravidla výměny dárků: čtyři odstavce s vlastními SVG ikonami (cenový limit 300–500 Kč a tipy, termín a předání, tajemství, česká tradice se zvonečkem).
 7. Patička s autorem, použitým nástrojem a modelem a počtem promptů.
-8. Ladovské téma (od verze 2): hlavička se zasněženou vesnicí v duchu zimních obrázků Josefa Lady (kostelík, chaloupky s rozsvícenými okny a kouřícími komíny, sáňkař, sněhulák, silné obrysy).
-9. Ladovská minihra Najdi rozdíly (od verze 2): dva původní obrázky zimní vsi v ladovském stylu, pravý se liší v 7 náhodně vybraných rozdílech ze zásoby 14. Rozdíly se hledají kliknutím nebo ťuknutím do kteréhokoli obrázku, bez myši šipkami a klávesou Enter (lupa). Měří se čas, chybné pokusy a nápovědy, nejlepší čas se ukládá do localStorage. Tlačítko Nápověda rozbliká jeden nenalezený rozdíl, tlačítko Nová hra vybere jiné rozdíly. Obrázky jsou vlastní kresba inspirovaná stylem Josefa Lady, nejde o kopii žádného jeho díla.
+8. Ladovské téma: velká zimní ves pod hlavičkou v duchu obrázků Josefa Lady. Zasněžené chalupy se sněhovými peřinami a rampouchy, kostelík s cibulovou věží, holé stromy se sněhem na větvích, smrky, studna s vahadlem, plot s vránou, sněhulák s koštětem, silné obrysy, štětcová nerovnost čar a papírové zrno. Vše je původní kresba, nejde o kopii žádného Ladova díla.
+9. Vtipná animace v pozadí (cyklus 26 sekund): kluk v červeném kulichu sjíždí na saních kopec, ze závěje se vynoří lední medvěd, kluka spolkne, chvíli spokojeně žvýká a pak vyříhne jeho kulich. Prázdné saně odjedou samy. Potom přikráčí yetti, kulich si nasadí, zamává a odkráčí. Oblohou občas přeletí vrány. Při nastavení omezeného pohybu (prefers-reduced-motion) zůstane krajina stát jako klidný obrázek.
 
-Dále: padající sníh na canvasu s přepínačem (stav v localStorage, respektuje prefers-reduced-motion), noční obloha s třpytivými hvězdami a měsícem, girlanda barevných žárovek, rozsvícený stromeček, zasněžené kopce s chaloupkou, karty se sněhovou čepicí a mašlí, ozdobné oddělovače, toasty místo alert(), vlastní modální okno zavíratelné klávesou Esc, udržení fokusu v dialozích, plná ovladatelnost klávesnicí a responzivní rozložení pro mobil i desktop. Všechny přístupy k localStorage jsou v try/catch a poškozená data se automaticky opraví nebo smažou (klíče s předponou tajnyJezisek2026_).
+Dále: padající sníh na canvasu s přepínačem (stav v localStorage, respektuje prefers-reduced-motion), noční obloha s třpytivými hvězdami a měsícem, girlanda barevných žárovek, karty se sněhovou čepicí a mašlí, ozdobné oddělovače, toasty místo alert(), vlastní modální okno zavíratelné klávesou Esc, udržení fokusu v dialozích, plná ovladatelnost klávesnicí a responzivní rozložení pro mobil i desktop. Všechny přístupy k localStorage jsou v try/catch a poškozená data se automaticky opraví nebo smažou (klíče s předponou tajnyJezisek2026_).
 
 ## Spuštění
 

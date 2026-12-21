@@ -369,10 +369,10 @@ svg {
   opacity: .55;
 }
 
-/* ---------- 7) Hlavička: nadpis, odpočet a stromeček ---------- */
+/* ---------- 7) Hlavička: nadpis a odpočet ---------- */
 .hlavicka__obsah {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 2rem;
   padding-top: 2rem;
@@ -592,44 +592,6 @@ svg {
   font-size: .9rem;
 }
 
-/* Stromeček */
-.hlavicka__stromecek {
-  display: flex;
-  justify-content: center;
-}
-
-.stromecek {
-  width: 100%;
-  max-width: 300px;
-  height: auto;
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45));
-}
-
-.svetylko {
-  animation: svetylko 4.5s ease-in-out infinite;
-}
-
-.svetylko--2 { animation-delay: -1s; animation-duration: 5.2s; }
-.svetylko--3 { animation-delay: -2.1s; animation-duration: 4.8s; }
-.svetylko--4 { animation-delay: -3s; animation-duration: 5.6s; }
-.svetylko--5 { animation-delay: -3.8s; animation-duration: 6s; }
-
-@keyframes svetylko {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .35; }
-}
-
-.stromecek__zare {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hvezdaZare 5s ease-in-out infinite;
-}
-
-@keyframes hvezdaZare {
-  0%, 100% { opacity: .65; transform: scale(.9); }
-  50% { opacity: 1; transform: scale(1.1); }
-}
-
 .okenko {
   animation: okenko 6s ease-in-out infinite;
 }
@@ -687,14 +649,211 @@ svg {
   font-weight: 800;
 }
 
-/* Zasněžené kopce pod hlavičkou */
-.kopce {
+/* Ladovská zimní ves s animací v pozadí.
+   Dvě vrstvy SVG se stejným výřezem: statická krajina a nad ní animované postavy.
+   Jeden cyklus trvá 26 sekund: sáňkař sjíždí kopec, ze závěje se vynoří lední medvěd
+   a sáňkaře spolkne, pak vyříhne jeho kulich. Nakonec přijde yetti, kulich si nasadí,
+   zamává a odkráčí. */
+.panorama {
   position: relative;
   z-index: 0;
+  height: clamp(190px, 25vw, 360px);
+  margin-top: -1.5rem;
+  pointer-events: none;
+}
+
+.panorama svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: clamp(110px, 14vw, 230px);
-  margin-top: -1rem;
+  height: 100%;
+  overflow: hidden;
+}
+
+.p-anim {
+  animation-duration: 26s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.sane { animation-name: saneJizda; }
+.kluk { animation-name: klukSnezen; animation-timing-function: ease-in; }
+.medved { animation-name: medvedVylez; animation-timing-function: ease-in-out; }
+.medved__tlama { animation-name: medvedTlama; animation-timing-function: ease-in-out; }
+.medved__celist { animation-name: medvedCelist; animation-timing-function: ease-in-out; }
+.kulich { animation-name: kulichLet; animation-timing-function: ease-in-out; }
+.yetti { animation-name: yettiChuze; }
+.yetti__ruka { animation-name: yettiRuka; animation-timing-function: ease-in-out; }
+.yetti__kulich { animation-name: yettiKulich; }
+
+/* kolébavá chůze yettiho a vlající šála (krátké vlastní cykly) */
+.yetti__chuze {
+  animation: yettiKolebani .9s ease-in-out infinite alternate;
+}
+
+.sala-vlaje {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  animation: salaVlaje .5s ease-in-out infinite alternate;
+}
+
+/* vrány líně přeletí oblohou */
+.vrany {
+  animation: vranyLet 38s linear infinite;
+}
+
+.vrana-mava {
+  animation: vranaMava .7s ease-in-out infinite alternate;
+}
+
+.vrana-mava--2 {
+  animation-delay: -.35s;
+}
+
+@keyframes yettiKolebani {
+  from { transform: rotate(-3deg) translateY(0); }
+  to { transform: rotate(3deg) translateY(-4px); }
+}
+
+@keyframes salaVlaje {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(14deg); }
+}
+
+@keyframes vranyLet {
+  0% { transform: translate(1520px, 70px); }
+  50% { transform: translate(700px, 40px); }
+  100% { transform: translate(-120px, 80px); }
+}
+
+@keyframes vranaMava {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-.4); }
+}
+
+/* Klíčové snímky trajektorií (vygenerované podle tvaru svahu) */
+@keyframes saneJizda {
+  0% { transform: translate(-110px, 195.2px) rotate(0.1deg); opacity: 1; }
+  2% { transform: translate(-101.7px, 195.2px) rotate(0.6deg); opacity: 1; }
+  3.9% { transform: translate(-83.1px, 195.6px) rotate(1.6deg); opacity: 1; }
+  5.9% { transform: translate(-56.3px, 196.6px) rotate(2.9deg); opacity: 1; }
+  7.9% { transform: translate(-22.5px, 198.7px) rotate(4deg); opacity: 1; }
+  9.8% { transform: translate(17.9px, 201.7px) rotate(4.1deg); opacity: 1; }
+  11.8% { transform: translate(64.4px, 204.5px) rotate(2.7deg); opacity: 1; }
+  13.8% { transform: translate(116.6px, 205.8px) rotate(-0.1deg); opacity: 1; }
+  15.7% { transform: translate(174.4px, 204.3px) rotate(-2.8deg); opacity: 1; }
+  17.7% { transform: translate(237.4px, 200.7px) rotate(-3.2deg); opacity: 1; }
+  19.7% { transform: translate(305.6px, 198.4px) rotate(-0.2deg); opacity: 1; }
+  21.6% { transform: translate(378.7px, 201.3px) rotate(4.6deg); opacity: 1; }
+  23.6% { transform: translate(456.6px, 209.8px) rotate(7.1deg); opacity: 1; }
+  25.6% { transform: translate(539.2px, 219.4px) rotate(5.6deg); opacity: 1; }
+  27.5% { transform: translate(626.4px, 226.1px) rotate(3.7deg); opacity: 1; }
+  29.5% { transform: translate(718px, 233.5px) rotate(6.5deg); opacity: 1; }
+  31% { transform: translate(718px, 233.5px) rotate(6.5deg); opacity: 1; }
+  31.9% { transform: translate(745.2px, 225px) rotate(-37.9deg); opacity: 1; }
+  32.9% { transform: translate(785.1px, 208px) rotate(-5.6deg); opacity: 1; }
+  33.8% { transform: translate(831.7px, 221.9px) rotate(34.5deg); opacity: 1; }
+  34.7% { transform: translate(883.2px, 264.5px) rotate(12.4deg); opacity: 1; }
+  35.6% { transform: translate(938.8px, 275.6px) rotate(9.8deg); opacity: 1; }
+  36.6% { transform: translate(997.9px, 283.4px) rotate(5.1deg); opacity: 1; }
+  37.5% { transform: translate(1060px, 286.4px) rotate(0.6deg); opacity: 1; }
+  38.4% { transform: translate(1124.8px, 285.8px) rotate(-1deg); opacity: 1; }
+  39.4% { transform: translate(1192.1px, 285.4px) rotate(0.8deg); opacity: 1; }
+  40.3% { transform: translate(1261.7px, 288.4px) rotate(3.9deg); opacity: 1; }
+  41.2% { transform: translate(1333.4px, 294.2px) rotate(4.7deg); opacity: 1; }
+  42.1% { transform: translate(1407.1px, 298.7px) rotate(1.7deg); opacity: 1; }
+  43.1% { transform: translate(1482.7px, 298px) rotate(-2.6deg); opacity: 1; }
+  44% { transform: translate(1560px, 293.2px) rotate(-3.8deg); opacity: 1; }
+  44.1%, 99.9% { transform: translate(1560px, 293.2px) rotate(-3.8deg); opacity: 0; }
+  100% { transform: translate(-110px, 195.2px) rotate(0.1deg); opacity: 0; }
+}
+@keyframes klukSnezen {
+  0%, 29.5% { transform: none; opacity: 1; }
+  30.6% { transform: translate(48px, -19.1px) scale(.12); opacity: 1; }
+  30.8%, 99.9% { transform: translate(48px, -19.1px) scale(.12); opacity: 0; }
+  100% { transform: none; opacity: 0; }
+}
+@keyframes medvedVylez {
+  0%, 21% { transform: translateY(140px); }
+  25% { transform: translateY(-8px); }
+  27%, 33% { transform: translateY(0); }
+  34.5% { transform: translateY(-5px) rotate(-3deg); }
+  36% { transform: translateY(0) rotate(3deg); }
+  37.5% { transform: translateY(-5px) rotate(-2deg); }
+  39%, 46% { transform: translateY(0) rotate(0); }
+  53%, 100% { transform: translateY(140px); }
+}
+@keyframes medvedTlama {
+  0%, 26.5% { transform: scaleY(.05); }
+  28.5%, 30.5% { transform: scaleY(1); }
+  31.5% { transform: scaleY(.05); }
+  33% { transform: scaleY(.45); }
+  34.5% { transform: scaleY(.05); }
+  36% { transform: scaleY(.45); }
+  37.5% { transform: scaleY(.05); }
+  40%, 42.5% { transform: scaleY(1.15); }
+  43.5%, 100% { transform: scaleY(.05); }
+}
+@keyframes medvedCelist {
+  0%, 26.5% { transform: translateY(0); }
+  28.5%, 30.5% { transform: translateY(20px); }
+  31.5% { transform: translateY(0); }
+  33% { transform: translateY(8px); }
+  34.5% { transform: translateY(0); }
+  36% { transform: translateY(8px); }
+  37.5% { transform: translateY(0); }
+  40%, 42.5% { transform: translateY(22px); }
+  43.5%, 100% { transform: translateY(0); }
+}
+@keyframes kulichLet {
+  0%, 40.4% { transform: translate(0, 0) scale(.5) rotate(0); opacity: 0; }
+  40.5% { transform: translate(0, 0) scale(.5) rotate(0); opacity: 1; }
+  44.5% { transform: translate(55px, -120px) scale(1) rotate(320deg); opacity: 1; }
+  48.5% { transform: translate(130px, 66.9px) scale(1) rotate(720deg); opacity: 1; }
+  50%, 71% { transform: translate(130px, 66.9px) scale(1) rotate(720deg); opacity: 1; }
+  71.5%, 100% { transform: translate(130px, 66.9px) scale(1) rotate(720deg); opacity: 0; }
+}
+@keyframes yettiChuze {
+  0%, 55% { transform: translate(1580px, 291.9px); }
+  56.5% { transform: translate(1515px, 296.2px); }
+  58% { transform: translate(1450px, 299px); }
+  59.5% { transform: translate(1385px, 297.8px); }
+  61% { transform: translate(1320px, 293.1px); }
+  62.5% { transform: translate(1255px, 287.9px); }
+  64% { transform: translate(1190px, 285.4px); }
+  65.5% { transform: translate(1125px, 285.8px); }
+  67% { transform: translate(1060px, 286.4px); }
+  68.5% { transform: translate(995px, 283.2px); }
+  70% { transform: translate(930px, 274.1px); }
+  79% { transform: translate(930px, 274.1px); }
+  80.8% { transform: translate(838.3px, 254.5px); }
+  82.5% { transform: translate(746.7px, 237.1px); }
+  84.2% { transform: translate(655px, 227.9px); }
+  86% { transform: translate(563.3px, 221.6px); }
+  87.8% { transform: translate(471.7px, 211.7px); }
+  89.5% { transform: translate(380px, 201.4px); }
+  91.2% { transform: translate(288.3px, 198.6px); }
+  93% { transform: translate(196.7px, 203.1px); }
+  94.8% { transform: translate(105px, 205.7px); }
+  96.5% { transform: translate(13.3px, 201.3px); }
+  98.2% { transform: translate(-78.3px, 195.7px); }
+  100% { transform: translate(-170px, 196.8px); }
+}
+@keyframes yettiRuka {
+  0%, 70% { transform: rotate(0); }
+  71% { transform: rotate(-35deg); }
+  72% { transform: rotate(150deg); }
+  73% { transform: rotate(120deg); }
+  74.5% { transform: rotate(165deg); }
+  76% { transform: rotate(120deg); }
+  77.5% { transform: rotate(165deg); }
+  79%, 100% { transform: rotate(0); }
+}
+@keyframes yettiKulich {
+  0%, 71.9% { opacity: 0; }
+  72%, 99.9% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* ---------- 8) Hlavní obsah a karty jako dárkové krabice ---------- */
@@ -2071,244 +2230,8 @@ svg {
   opacity: 0;
 }
 
-/* ---------- 20b) Ladovská minihra: najdi rozdíly ---------- */
-.minihra__obrazy {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.3rem;
-}
-
-.minihra__obraz {
-  margin: 0;
-}
-
-/* dřevěný rám jako u obrázku na zdi selské světnice */
-.minihra__ram {
-  position: relative;
-  overflow: hidden;
-  border: 8px solid #6b4423;
-  border-radius: 6px;
-  background: #16295a;
-  line-height: 0;
-  cursor: crosshair;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  box-shadow: 0 0 0 2px #3e2614, 0 12px 24px rgba(60, 35, 10, .35);
-  transition: box-shadow .4s ease;
-}
-
-/* zlatá linka uvnitř rámu */
-.minihra__ram::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 3px #e9c98a, inset 0 0 0 4px rgba(62, 38, 20, .6);
-  pointer-events: none;
-}
-
-.minihra__ram:focus-visible {
-  outline: 3px solid var(--fokus-tmavy);
-  outline-offset: 5px;
-}
-
-.minihra__ram.je-hotovo {
-  box-shadow: 0 0 0 2px #3e2614, 0 0 0 7px rgba(243, 210, 122, .7), 0 12px 30px rgba(212, 166, 58, .45);
-}
-
-.minihra__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.minihra__popisek {
-  margin-top: .55rem;
-  color: var(--jedle-tmava);
-  font-family: var(--pismo-nadpis);
-  font-style: italic;
-  font-size: 1.05rem;
-  line-height: 1.4;
-  text-align: center;
-}
-
-.minihra__panel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  margin-top: 1.3rem;
-  padding: 1rem 1.2rem;
-  border: 1px solid var(--smetana-okraj);
-  border-radius: 14px;
-  background: linear-gradient(180deg, #fffdf8, #f8efd9);
-}
-
-.minihra__statistiky {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem 1.8rem;
-  margin: 0;
-}
-
-.minihra__statistiky dt {
-  color: var(--text-jemny);
-  font-size: .76rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-.minihra__statistiky dd {
-  margin: 0;
-  color: var(--cervena-tmava);
-  font-family: var(--pismo-nadpis);
-  font-size: 1.3rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.minihra__akce {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem;
-}
-
-.minihra__hlaska {
-  margin-top: 1rem;
-  padding: .85rem 1.1rem;
-  border-left: 5px solid var(--zlata);
-  border-radius: 10px;
-  background: #fff8e1;
-  color: #5a3d06;
-  font-weight: 600;
-}
-
-.minihra__hlaska--uspech {
-  border-left-color: var(--jedle);
-  background: #eef7f1;
-  color: var(--jedle-tmava);
-}
-
-.minihra__hlaska--vedle {
-  border-left-color: var(--cervena);
-  background: #fff0f1;
-  color: #7a0c15;
-}
-
-.minihra__poznamka {
-  margin-top: .8rem;
-  color: var(--text-jemny);
-  font-size: .86rem;
-  font-style: italic;
-}
-
-/* značky kreslené do SVG obrázků */
-.minihra-kruh {
-  fill: none;
-  stroke: #d62839;
-  stroke-width: 4.5;
-  stroke-dasharray: 100;
-  animation: kreslitKruh .55s ease-out both;
-}
-
-.minihra-kruh--podklad {
-  stroke: #ffffff;
-  stroke-width: 9;
-  opacity: .9;
-}
-
-@keyframes kreslitKruh {
-  from { stroke-dashoffset: 100; }
-  to { stroke-dashoffset: 0; }
-}
-
-.minihra-vedle {
-  fill: none;
-  stroke: #d62839;
-  stroke-width: 4;
-  stroke-linecap: round;
-  animation: vedle .8s ease-out forwards;
-}
-
-@keyframes vedle {
-  0% { opacity: 1; }
-  60% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-.minihra-napoveda {
-  fill: rgba(246, 214, 107, .22);
-  stroke: #f6d66b;
-  stroke-width: 3.5;
-  stroke-dasharray: 7 6;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: napoveda 1s ease-in-out infinite;
-}
-
-@keyframes napoveda {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.15); opacity: .6; }
-}
-
-/* lupa pro ovládání klávesnicí */
-.minihra__lupa {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
-}
-
-.minihra__ram:focus .minihra__lupa {
-  opacity: 1;
-}
-
-.minihra__lupa circle:first-child {
-  fill: rgba(255, 255, 255, .14);
-  stroke: #2b2620;
-  stroke-width: 6;
-}
-
-.minihra__lupa circle:last-child {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 2.5;
-}
-
-.oddelovac__stred--snehulak {
-  color: #f4f8ff;
-  --ikona-oci: #2b2620;
-  filter: drop-shadow(0 0 8px rgba(200, 225, 255, .6));
-}
-
-@media (max-width: 720px) {
-  .minihra__obrazy {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .minihra__akce,
-  .minihra__akce .tlacitko {
-    width: 100%;
-  }
-}
-
 /* ---------- 21) Responzivita ---------- */
 @media (max-width: 880px) {
-  .hlavicka__obsah {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .hlavicka__stromecek {
-    order: -1;
-  }
-
-  .stromecek {
-    max-width: 190px;
-  }
-
   .mesic {
     top: 112px;
     right: 6%;
@@ -2335,15 +2258,12 @@ svg {
     display: none;
   }
 
-  .stromecek {
-    max-width: 150px;
-  }
-
+  /* na mobilu se měsíc schová do volného místa v horní liště, aby nezakrýval text */
   .mesic {
-    top: 120px;
-    left: 6%;
+    top: 58px;
+    left: 26%;
     right: auto;
-    width: 64px;
+    width: 54px;
   }
 
   .odpocet__banky {
@@ -2477,12 +2397,15 @@ svg {
   }
 
   .hvezdicka,
-  .svetylko,
   .zarovka__zare,
   .zarovka__sklo,
   .banka,
   .okenko,
-  .stromecek__zare {
+  .p-anim,
+  .yetti__chuze,
+  .sala-vlaje,
+  .vrany,
+  .vrana-mava {
     animation: none !important;
   }
 }
