@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tajný Ježíšek 2026</title>
+  <meta name="description" content="Vánoční losování dárků Tajný Ježíšek 2026: účastníci, výjimky, spravedlivé losování a bezpečné odhalení po jednom.">
+  <meta name="theme-color" content="#0b1630">
+  <!-- Favicon: nakreslený stromeček jako inline SVG data-URI (prohlížeč tak nehledá favicon.ico) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1630'/%3E%3Cpath d='M32 9l11 15h-6l11 14h-7l12 15H11l12-15h-7l11-14h-6z' fill='%231f6b40'/%3E%3Crect x='28' y='53' width='8' height='7' fill='%238a5a2b'/%3E%3Cpath d='M32 3l2.4 5 5.4.6-4 3.7 1.1 5.4L32 15l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z' fill='%23f3d27a'/%3E%3Ccircle cx='27' cy='30' r='2.4' fill='%23e63946'/%3E%3Ccircle cx='38' cy='40' r='2.4' fill='%23f3d27a'/%3E%3Ccircle cx='24' cy='46' r='2.4' fill='%23f3d27a'/%3E%3Ccircle cx='41' cy='49' r='2.4' fill='%23e63946'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- =========================================================
+       SVG SPRITE: všechny ikony aplikace jako vlastní symboly
+       (žádné emoji, žádné externí obrázky)
+       ========================================================= -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Hvězda -->
+      <symbol id="i-hvezda" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2.2l2.95 6.15 6.75.8-4.98 4.62 1.32 6.68L12 17.12l-6.04 3.33 1.32-6.68L2.3 9.15l6.75-.8z"/>
+      </symbol>
+
+      <!-- Vločka: jedno rameno otočené šestkrát -->
+      <symbol id="i-vlocka" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path id="vlocka-rameno" d="M12 12V2.4M12 6.2L9.6 4M12 6.2L14.4 4M12 9.2l-1.9-1.6M12 9.2l1.9-1.6"/>
+          <use href="#vlocka-rameno" transform="rotate(60 12 12)"/>
+          <use href="#vlocka-rameno" transform="rotate(120 12 12)"/>
+          <use href="#vlocka-rameno" transform="rotate(180 12 12)"/>
+          <use href="#vlocka-rameno" transform="rotate(240 12 12)"/>
+          <use href="#vlocka-rameno" transform="rotate(300 12 12)"/>
+        </g>
+      </symbol>
+
+      <!-- Stromeček -->
+      <symbol id="i-stromecek" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2l4 5.5h-2.2l4.2 5.5h-2.5L20 19H4l4.5-6H6l4.2-5.5H8z"/>
+        <rect fill="currentColor" x="10.8" y="19" width="2.4" height="3" rx=".5"/>
+      </symbol>
+
+      <!-- Dárek -->
+      <symbol id="i-darek" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="3" y="8.5" width="18" height="4" rx="1"/>
+          <path d="M4.6 12.5V21h14.8v-8.5M12 8.5V21"/>
+          <path d="M12 8.5C10.4 5 6.2 4 6.2 6.6c0 1.5 2.4 1.9 5.8 1.9zM12 8.5c1.6-3.5 5.8-4.5 5.8-1.9 0 1.5-2.4 1.9-5.8 1.9z"/>
+        </g>
+      </symbol>
+
+      <!-- Zvoneček -->
+      <symbol id="i-zvonek" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2.6a1.5 1.5 0 0 1 1.5 1.5v.5A6.1 6.1 0 0 1 18.1 10.6V15l2 2.6v1.1H3.9v-1.1l2-2.6v-4.4a6.1 6.1 0 0 1 4.6-6v-.5A1.5 1.5 0 0 1 12 2.6z"/>
+        <circle fill="currentColor" cx="12" cy="20.6" r="1.9"/>
+      </symbol>
+
+      <!-- Svíčka -->
+      <symbol id="i-svicka" viewBox="0 0 24 24">
+        <path style="fill: var(--ikona-plamen, currentColor)" d="M12 2.2c1.9 2.3 2.5 3.7 2.5 4.8a2.5 2.5 0 0 1-5 0c0-1.1.6-2.5 2.5-4.8z"/>
+        <rect fill="currentColor" x="8.6" y="10.6" width="6.8" height="9.6" rx="1"/>
+        <rect fill="currentColor" x="6" y="19.8" width="12" height="2.2" rx="1.1"/>
+      </symbol>
+
+      <!-- Sobík -->
+      <symbol id="i-sob" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 8.6C6.4 7.4 5.2 5.3 5.6 2.8M6.7 6.9L3.6 6.3M5.5 4.7L3.9 3"/>
+          <path d="M15 8.6c2.6-1.2 3.8-3.3 3.4-5.8M17.3 6.9l3.1-.6M18.5 4.7L20.1 3"/>
+        </g>
+        <path fill="currentColor" d="M12 8c3 0 4.6 2.3 4.4 5.5-.2 3.3-2 7-4.4 7s-4.2-3.7-4.4-7C7.4 10.3 9 8 12 8z"/>
+        <ellipse fill="currentColor" cx="7" cy="10.4" rx="1.9" ry=".95" transform="rotate(-25 7 10.4)"/>
+        <ellipse fill="currentColor" cx="17" cy="10.4" rx="1.9" ry=".95" transform="rotate(25 17 10.4)"/>
+        <circle style="fill: var(--ikona-oci, #fffaf0)" cx="10.4" cy="12.4" r=".75"/>
+        <circle style="fill: var(--ikona-oci, #fffaf0)" cx="13.6" cy="12.4" r=".75"/>
+        <circle style="fill: var(--ikona-nos, #d62839)" cx="12" cy="18.6" r="1.8"/>
+      </symbol>
+
+      <!-- Perníček -->
+      <symbol id="i-pernicek" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2.2a3.1 3.1 0 0 1 2.1 5.4h3.6a1.85 1.85 0 0 1 0 3.7H15v2.1l2.8 4.5a1.85 1.85 0 0 1-3.15 1.95L12 16.4l-2.65 3.45A1.85 1.85 0 0 1 6.2 17.9L9 13.4v-2.1H6.3a1.85 1.85 0 0 1 0-3.7h3.6A3.1 3.1 0 0 1 12 2.2z"/>
+        <g style="fill: var(--ikona-poleva, #fffaf0)">
+          <circle cx="10.9" cy="4.9" r=".55"/>
+          <circle cx="13.1" cy="4.9" r=".55"/>
+          <circle cx="12" cy="9.4" r=".6"/>
+          <circle cx="12" cy="11.8" r=".6"/>
+        </g>
+        <g fill="none" style="stroke: var(--ikona-poleva, #fffaf0)" stroke-width=".7" stroke-linecap="round">
+          <path d="M10.8 6.4q1.2.8 2.4 0M6.6 8.8v1.4M17.4 8.8v1.4"/>
+        </g>
+      </symbol>
+
+      <!-- Koš na mazání -->
+      <symbol id="i-kos" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h16M9.5 7V4.6h5V7M6.2 7l1 13h9.6l1-13M10 11v5.6M14 11v5.6"/>
+        </g>
+      </symbol>
+
+      <!-- Fajfka -->
+      <symbol id="i-fajfka" viewBox="0 0 24 24">
+        <path d="M4.6 12.6l4.5 4.5L19.4 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <!-- Křížek (zavřít) -->
+      <symbol id="i-zavrit" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Plus -->
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Kopírovat -->
+      <symbol id="i-kopirovat" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+          <rect x="8.5" y="8.5" width="11.5" height="12" rx="2"/>
+          <path d="M15.5 8.5V5.6a1.6 1.6 0 0 0-1.6-1.6H5.6A1.6 1.6 0 0 0 4 5.6v8.8A1.6 1.6 0 0 0 5.6 16h2.9"/>
+        </g>
+      </symbol>
+
+      <!-- Šipka (jednosměrná výjimka) -->
+      <symbol id="i-sipka" viewBox="0 0 24 24">
+        <path d="M3.5 12h16M14 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <!-- Obousměrná šipka -->
+      <symbol id="i-oboustranne" viewBox="0 0 24 24">
+        <path d="M3.5 12h17M8.5 7l-5 5 5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <!-- Zákaz (pro výjimky) -->
+      <symbol id="i-zakaz" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.6"/>
+          <path d="M6 18L18 6"/>
+        </g>
+      </symbol>
+
+      <!-- Oko (odhalit) -->
+      <symbol id="i-oko" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </g>
+      </symbol>
+
+      <!-- Skrýt (přeškrtnuté oko) -->
+      <symbol id="i-skryt" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.4 7.4A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.4-1.1"/>
+          <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3.5 3.5l17 17"/>
+        </g>
+      </symbol>
+
+      <!-- Obálka s pečetí (tajemství) -->
+      <symbol id="i-obalka" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="2.8" y="5.5" width="18.4" height="13" rx="2"/>
+          <path d="M3.4 6.5l8.6 6.6 8.6-6.6"/>
+        </g>
+        <circle style="fill: var(--ikona-pecet, #b3141f)" cx="12" cy="13.4" r="2.6"/>
+      </symbol>
+
+      <!-- Visačka s cenou -->
+      <symbol id="i-visacka" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M3 12.3V4.6A1.6 1.6 0 0 1 4.6 3h7.7l8.8 8.8a1.6 1.6 0 0 1 0 2.2l-7.1 7.1a1.6 1.6 0 0 1-2.2 0z"/>
+        <circle style="fill: var(--ikona-dirka, #fffaf0)" cx="7.6" cy="7.6" r="1.7"/>
+      </symbol>
+
+      <!-- Mašle (pro rohy karet) -->
+      <symbol id="i-masle" viewBox="0 0 64 50">
+        <path fill="#a10f1b" d="M29.5 24L19 45.5l6.2-2.1 3.4 5.1 4.4-23.6z"/>
+        <path fill="#a10f1b" d="M34.5 24L45 45.5l-6.2-2.1-3.4 5.1L31 24.9z"/>
+        <path fill="#c8162a" d="M32 22.5C24.5 8 8.5 3.8 5.8 11.6c-2.4 7.2 9.8 12.6 26.2 10.9z"/>
+        <path fill="#c8162a" d="M32 22.5C39.5 8 55.5 3.8 58.2 11.6c2.4 7.2-9.8 12.6-26.2 10.9z"/>
+        <path fill="none" stroke="#7e0b14" stroke-width="1.6" stroke-linecap="round" d="M31 21c-6-7-15-11-20.5-8.6M33 21c6-7 15-11 20.5-8.6"/>
+        <path fill="none" stroke="#f3d27a" stroke-width="1.1" stroke-linecap="round" opacity=".8" d="M9.5 10.2c3-2.8 9.6-1.6 15 3.6M54.5 10.2c-3-2.8-9.6-1.6-15 3.6"/>
+        <ellipse fill="#e0323f" cx="32" cy="22.5" rx="5.2" ry="5.8"/>
+        <ellipse fill="#f7a1a8" cx="30.4" cy="20.6" rx="1.6" ry="1.1" opacity=".7"/>
+      </symbol>
+
+      <!-- Jehličnatá větvička (oddělovače) -->
+      <symbol id="i-vetvicka" viewBox="0 0 120 30">
+        <path d="M2 15.5Q60 13 118 15" fill="none" stroke="#5b3a1e" stroke-width="2" stroke-linecap="round"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M8 15.3l7-7M8 15.3l7 7M17 15l7-8M17 15l7 8M26 14.8l8-8.5M26 14.8l8 8.5M36 14.6l8-9M36 14.6l8 9M46 14.4l8.5-9.3M46 14.4l8.5 9.3M56 14.3l8.5-9.5M56 14.3l8.5 9.5M66 14.3l8.5-9.3M66 14.3l8.5 9.3M76 14.4l8-9M76 14.4l8 9M86 14.6l7.5-8.5M86 14.6l7.5 8.5M95 14.8l7-7.8M95 14.8l7 7.8M104 15l6-6.5M104 15l6 6.5"/>
+        </g>
+        <circle cx="112" cy="20" r="3.2" fill="#d62839"/>
+        <circle cx="116.5" cy="14.5" r="2.8" fill="#d62839"/>
+        <circle cx="111" cy="19" r=".9" fill="#ffd2d6"/>
+      </symbol>
+
+      <!-- Cesmína (rohy přání) -->
+      <symbol id="i-cesmina" viewBox="0 0 64 48">
+        <path fill="#1f5134" d="M31 26C26 21 22 22 19 18c-.6 2.4-2.6 2.6-4 2.2.8-2.4-.5-4-2.4-4.4-.2 2.2-2 3-4 2.4 1-2.4-.4-4.2-3-4.8C9.6 9 18 6.6 25.4 12c-1.9.4-2.7 2-1.6 3.8 2.2-.4 3.6.8 3.4 3 2.2-.6 3.8.6 3.8 7.2z"/>
+        <path fill="#2e7a4f" d="M33 26c5-5 9-4 12-8 .6 2.4 2.6 2.6 4 2.2-.8-2.4.5-4 2.4-4.4.2 2.2 2 3 4 2.4-1-2.4.4-4.2 3-4.8C54.4 9 46 6.6 38.6 12c1.9.4 2.7 2 1.6 3.8-2.2-.4-3.6.8-3.4 3-2.2-.6-3.8.6-3.8 7.2z"/>
+        <path fill="none" stroke="#0f2e1c" stroke-width=".9" stroke-linecap="round" d="M30.6 25.4C24 18 16 13.2 8 13.6M33.4 25.4C40 18 48 13.2 56 13.6"/>
+        <circle fill="#c8162a" cx="32" cy="28" r="4.2"/>
+        <circle fill="#c8162a" cx="26.6" cy="31.6" r="3.8"/>
+        <circle fill="#c8162a" cx="37.2" cy="31.8" r="3.8"/>
+        <circle fill="#ffb3ba" cx="30.8" cy="26.6" r="1.1"/>
+        <circle fill="#ffb3ba" cx="25.6" cy="30.4" r="1"/>
+        <circle fill="#ffb3ba" cx="36.2" cy="30.6" r="1"/>
+      </symbol>
+
+      <!-- Třpyt (čtyřcípá hvězdička) -->
+      <symbol id="i-trpyt" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5-.6-5.6-4.9-9.9-10.5-10.5C7.1 11.4 11.4 7.1 12 1.5z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Padající sníh na canvasu -->
+  <canvas class="snih" id="snih" aria-hidden="true"></canvas>
+
+  <a class="preskocit" href="#obsah">Přeskočit na obsah</a>
+
+  <div class="aplikace" id="aplikace">
+    <!-- =========================== HLAVIČKA =========================== -->
+    <header class="hlavicka">
+      <!-- Noční obloha s třpytivými hvězdami (hvězdy generuje script.js) -->
+      <div class="obloha" id="obloha" aria-hidden="true"></div>
+      <!-- Girlanda barevných žárovek přes horní okraj (vykresluje script.js) -->
+      <div class="girlanda" id="girlanda" aria-hidden="true"></div>
+
+      <!-- Měsíc -->
+      <svg class="mesic" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="mesic-zare" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#fff6d8" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="mesic-povrch" cx="38%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#fffdf3"/>
+            <stop offset=".7" stop-color="#f4e7c2"/>
+            <stop offset="1" stop-color="#dcc996"/>
+          </radialGradient>
+          <mask id="mesic-srpek">
+            <rect width="120" height="120" fill="#fff"/>
+            <circle cx="76" cy="48" r="30" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="60" cy="60" r="58" fill="url(#mesic-zare)"/>
+        <g mask="url(#mesic-srpek)">
+          <circle cx="60" cy="60" r="34" fill="url(#mesic-povrch)"/>
+          <circle cx="44" cy="70" r="5" fill="#e3d3a6" opacity=".7"/>
+          <circle cx="38" cy="52" r="3" fill="#e3d3a6" opacity=".7"/>
+          <circle cx="54" cy="84" r="3.6" fill="#e3d3a6" opacity=".7"/>
+        </g>
+      </svg>
+
+      <div class="hlavicka__lista">
+        <p class="znacka">
+          <svg class="znacka__ikona" aria-hidden="true" focusable="false"><use href="#i-hvezda"/></svg>
+          <span>Vánoční losování</span>
+        </p>
+        <button type="button" class="prepinac-snihu" id="prepinac-snihu" aria-pressed="true">
+          <svg class="prepinac-snihu__ikona" aria-hidden="true" focusable="false"><use href="#i-vlocka"/></svg>
+          <span id="prepinac-snihu-text">Sníh: zapnuto</span>
+        </button>
+      </div>
+
+      <div class="hlavicka__obsah">
+        <div class="hlavicka__text">
+          <p class="hlavicka__nadtitulek">
+            <svg aria-hidden="true" focusable="false"><use href="#i-trpyt"/></svg>
+            Kouzelná výměna dárků
+            <svg aria-hidden="true" focusable="false"><use href="#i-trpyt"/></svg>
+          </p>
+          <h1 class="hlavicka__nadpis">Tajný Ježíšek <span class="hlavicka__rok">2026</span></h1>
+          <p class="hlavicka__podtitulek">Zapište jména, nastavte výjimky, nechte Ježíška vylosovat dvojice a pak si každý po jednom v klidu odhalí, koho letos obdarovává.</p>
+
+          <!-- Odpočet ve tvaru vánočních baněk -->
+          <div class="odpocet" id="odpocet" role="timer" aria-label="Odpočet do Štědrého večera 24. 12. 2026 v 18:00">
+            <p class="odpocet__popis" id="odpocet-popis">Do Štědrého večera zbývá</p>
+            <ul class="odpocet__banky" id="odpocet-banky">
+              <li class="banka banka--cervena">
+                <span class="banka__koule">
+                  <span class="banka__cislo" id="odpocet-dny">0</span>
+                  <span class="banka__jednotka" id="odpocet-dny-text">dní</span>
+                </span>
+              </li>
+              <li class="banka banka--zlata">
+                <span class="banka__koule">
+                  <span class="banka__cislo" id="odpocet-hodiny">0</span>
+                  <span class="banka__jednotka" id="odpocet-hodiny-text">hodin</span>
+                </span>
+              </li>
+              <li class="banka banka--zelena">
+                <span class="banka__koule">
+                  <span class="banka__cislo" id="odpocet-minuty">0</span>
+                  <span class="banka__jednotka" id="odpocet-minuty-text">minut</span>
+                </span>
+              </li>
+              <li class="banka banka--modra">
+                <span class="banka__koule">
+                  <span class="banka__cislo" id="odpocet-sekundy">0</span>
+                  <span class="banka__jednotka" id="odpocet-sekundy-text">sekund</span>
+                </span>
+              </li>
+            </ul>
+            <p class="odpocet__hotovo" id="odpocet-hotovo" hidden>
+              <svg aria-hidden="true" focusable="false"><use href="#i-hvezda"/></svg>
+              <span>Je Štědrý večer! Veselé Vánoce!</span>
+              <svg aria-hidden="true" focusable="false"><use href="#i-hvezda"/></svg>
+            </p>
+            <p class="odpocet__datum">Štědrý večer: čtvrtek 24. 12. 2026 v 18:00</p>
+          </div>
+        </div>
+
+        <!-- Rozsvícený stromeček -->
+        <div class="hlavicka__stromecek" aria-hidden="true">
+          <svg class="stromecek" viewBox="0 0 220 300" focusable="false">
+            <defs>
+              <linearGradient id="strom-jehlici" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2f8553"/>
+                <stop offset=".55" stop-color="#1f5d39"/>
+                <stop offset="1" stop-color="#123d25"/>
+              </linearGradient>
+              <radialGradient id="strom-hvezda-zare" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fff2b8" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#fff2b8" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="svetlo-zlute" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+                <stop offset=".35" stop-color="#ffd36b" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#ffd36b" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="svetlo-cervene" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+                <stop offset=".35" stop-color="#ff6b6b" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="svetlo-modre" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+                <stop offset=".35" stop-color="#7fd4ff" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="svetlo-zelene" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+                <stop offset=".35" stop-color="#9cf2a6" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#9cf2a6" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="strom-kmen" x1="0" x2="1">
+                <stop offset="0" stop-color="#4a2c14"/>
+                <stop offset="1" stop-color="#7a4b24"/>
+              </linearGradient>
+              <linearGradient id="strom-kvetinac" x1="0" x2="1">
+                <stop offset="0" stop-color="#8a0e17"/>
+                <stop offset=".5" stop-color="#c8162a"/>
+                <stop offset="1" stop-color="#8a0e17"/>
+              </linearGradient>
+            </defs>
+            <!-- záře za stromem -->
+            <ellipse cx="110" cy="170" rx="105" ry="120" fill="url(#strom-hvezda-zare)" opacity=".18"/>
+            <!-- kmen a květináč -->
+            <rect x="99" y="246" width="22" height="22" fill="url(#strom-kmen)"/>
+            <path d="M78 262h64l-7 32H85z" fill="url(#strom-kvetinac)"/>
+            <rect x="74" y="258" width="72" height="9" rx="3" fill="#d4a63a"/>
+            <!-- tři patra jehličí -->
+            <path d="M110 30L160 108h-22l46 70h-26l50 72H18l50-72H42l46-70H60z" fill="url(#strom-jehlici)"/>
+            <!-- sníh na větvích -->
+            <path d="M110 30l18 28c-6 3-10-2-14 2-4-4-9 1-14-2-4 3-8 0-9-1z" fill="#f7fbff"/>
+            <path d="M138 108c-6 4-10-1-15 3-5-3-9 2-15-1-5 3-11-1-15 2-4-3-8 0-11-4h56z" fill="#f7fbff" opacity=".95"/>
+            <path d="M158 178c-7 4-12-1-18 3-6-4-11 2-17-1-6 4-12-1-18 2-6-3-11 2-17-1-6 3-11-1-16-3h86z" fill="#f7fbff" opacity=".95"/>
+            <path d="M210 250H10c8-5 14 2 22-2 7 4 13-2 20 1 7-4 14 2 21-1 7 4 14-2 21 1 7-3 13 3 21-1 7 4 13-2 21 1 7-3 14 2 21-1 8 4 14-1 23 2z" fill="#f7fbff" opacity=".95"/>
+            <!-- zlatá girlanda -->
+            <g fill="none" stroke="#e9c46a" stroke-width="2.6" stroke-linecap="round" opacity=".9">
+              <path d="M84 84q26 14 52 0"/>
+              <path d="M66 140q44 22 88-2"/>
+              <path d="M44 208q66 28 132-4"/>
+            </g>
+            <!-- baňky -->
+            <g>
+              <circle cx="96" cy="72" r="6" fill="#c8162a"/>
+              <circle cx="132" cy="122" r="7" fill="#d4a63a"/>
+              <circle cx="78" cy="160" r="7" fill="#c8162a"/>
+              <circle cx="148" cy="190" r="8" fill="#3d6fb6"/>
+              <circle cx="60" cy="226" r="8" fill="#d4a63a"/>
+              <circle cx="118" cy="232" r="8" fill="#c8162a"/>
+              <circle cx="166" cy="236" r="7" fill="#f2f2f2"/>
+              <g fill="#fff" opacity=".7">
+                <circle cx="94" cy="70" r="1.8"/><circle cx="130" cy="119.5" r="2"/><circle cx="76" cy="157.5" r="2"/>
+                <circle cx="145.5" cy="187" r="2.2"/><circle cx="57.5" cy="223" r="2.2"/><circle cx="115.5" cy="229" r="2.2"/>
+              </g>
+            </g>
+            <!-- světýlka (jemně blikají) -->
+            <g class="stromecek__svetla">
+              <g class="svetylko"><circle cx="104" cy="92" r="9" fill="url(#svetlo-zlute)"/><circle cx="104" cy="92" r="2.4" fill="#fff6d6"/></g>
+              <g class="svetylko svetylko--2"><circle cx="124" cy="94" r="9" fill="url(#svetlo-cervene)"/><circle cx="124" cy="94" r="2.4" fill="#ffe2e2"/></g>
+              <g class="svetylko svetylko--3"><circle cx="90" cy="148" r="9" fill="url(#svetlo-modre)"/><circle cx="90" cy="148" r="2.4" fill="#e6f7ff"/></g>
+              <g class="svetylko svetylko--4"><circle cx="114" cy="155" r="9" fill="url(#svetlo-zlute)"/><circle cx="114" cy="155" r="2.4" fill="#fff6d6"/></g>
+              <g class="svetylko svetylko--5"><circle cx="140" cy="150" r="9" fill="url(#svetlo-zelene)"/><circle cx="140" cy="150" r="2.4" fill="#ecffee"/></g>
+              <g class="svetylko svetylko--2"><circle cx="64" cy="214" r="9" fill="url(#svetlo-zlute)"/><circle cx="64" cy="214" r="2.4" fill="#fff6d6"/></g>
+              <g class="svetylko svetylko--3"><circle cx="92" cy="222" r="9" fill="url(#svetlo-cervene)"/><circle cx="92" cy="222" r="2.4" fill="#ffe2e2"/></g>
+              <g class="svetylko svetylko--4"><circle cx="122" cy="222" r="9" fill="url(#svetlo-modre)"/><circle cx="122" cy="222" r="2.4" fill="#e6f7ff"/></g>
+              <g class="svetylko svetylko--5"><circle cx="150" cy="216" r="9" fill="url(#svetlo-zlute)"/><circle cx="150" cy="216" r="2.4" fill="#fff6d6"/></g>
+              <g class="svetylko"><circle cx="40" cy="236" r="9" fill="url(#svetlo-zelene)"/><circle cx="40" cy="236" r="2.4" fill="#ecffee"/></g>
+              <g class="svetylko svetylko--3"><circle cx="182" cy="234" r="9" fill="url(#svetlo-zlute)"/><circle cx="182" cy="234" r="2.4" fill="#fff6d6"/></g>
+              <g class="svetylko svetylko--4"><circle cx="70" cy="180" r="9" fill="url(#svetlo-cervene)"/><circle cx="70" cy="180" r="2.4" fill="#ffe2e2"/></g>
+              <g class="svetylko svetylko--2"><circle cx="160" cy="166" r="9" fill="url(#svetlo-modre)"/><circle cx="160" cy="166" r="2.4" fill="#e6f7ff"/></g>
+            </g>
+            <!-- hvězda na špičce -->
+            <circle class="stromecek__zare" cx="110" cy="24" r="30" fill="url(#strom-hvezda-zare)"/>
+            <path d="M110 4l5.6 11.6 12.8 1.5-9.4 8.8 2.5 12.6L110 32.2l-11.5 6.3 2.5-12.6-9.4-8.8 12.8-1.5z" fill="#f3d27a" stroke="#c99a2e" stroke-width="1.4" stroke-linejoin="round"/>
+            <!-- dárky pod stromem -->
+            <rect x="22" y="258" width="44" height="34" rx="3" fill="#c8162a"/>
+            <rect x="40" y="258" width="8" height="34" fill="#f3d27a"/>
+            <rect x="22" y="270" width="44" height="7" fill="#f3d27a"/>
+            <rect x="150" y="266" width="40" height="26" rx="3" fill="#1f5d39"/>
+            <rect x="166" y="266" width="8" height="26" fill="#f7fbff"/>
+            <rect x="150" y="275" width="40" height="7" fill="#f7fbff"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Rychlá navigace po krocích (odkazy vedou na sekce stránky) -->
+      <nav class="kroky" aria-label="Kroky aplikace">
+        <ol>
+          <li><a href="#ucastnici"><span class="kroky__cislo">1</span>Účastníci</a></li>
+          <li><a href="#vyjimky"><span class="kroky__cislo">2</span>Výjimky</a></li>
+          <li><a href="#losovani"><span class="kroky__cislo">3</span>Losování</a></li>
+          <li><a href="#odhaleni"><span class="kroky__cislo">4</span>Odhalení</a></li>
+          <li><a href="#pravidla"><span class="kroky__cislo">5</span>Pravidla</a></li>
+        </ol>
+      </nav>
+
+      <!-- Zasněžené kopce s chaloupkou a jedličkami -->
+      <svg class="kopce" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="kopec-daleky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9fb8d9"/>
+            <stop offset="1" stop-color="#6d8bb6"/>
+          </linearGradient>
+          <linearGradient id="kopec-stredni" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#cddcef"/>
+          </linearGradient>
+          <linearGradient id="kopec-predni" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#dfe9f6"/>
+            <stop offset="1" stop-color="#b7cbe6"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 120C120 80 220 70 340 96s220 30 330 2 220-58 360-36 230 40 410 8V220H0z" fill="url(#kopec-daleky)" opacity=".75"/>
+        <!-- jedličky na vzdáleném kopci -->
+        <g fill="#2a5a45" opacity=".75">
+          <path d="M240 96l9 18h-5l8 14h-24l8-14h-5z"/>
+          <path d="M262 92l11 22h-6l10 17h-30l10-17h-6z"/>
+          <path d="M1060 84l9 18h-5l8 14h-24l8-14h-5z"/>
+          <path d="M1084 80l11 22h-6l10 17h-30l10-17h-6z"/>
+          <path d="M1108 88l8 16h-4l7 12h-22l7-12h-4z"/>
+        </g>
+        <path d="M0 150c150-40 300-46 450-20s260 34 400 4 290-50 420-26c70 13 120 22 170 24V220H0z" fill="url(#kopec-stredni)"/>
+        <!-- chaloupka s rozsvíceným okénkem -->
+        <g transform="translate(330 104)">
+          <path d="M0 26L26 4l26 22v26H0z" fill="#6b3b22"/>
+          <path d="M-6 28L26 0l32 28-4 3L26 7 -2 31z" fill="#fdfdff"/>
+          <rect x="34" y="2" width="7" height="14" fill="#5a3220"/>
+          <rect x="33" y="0" width="9" height="4" rx="1.5" fill="#fdfdff"/>
+          <rect class="okenko" x="8" y="30" width="12" height="11" rx="1.5" fill="#ffd36b"/>
+          <rect x="30" y="32" width="12" height="20" rx="1.5" fill="#3d2214"/>
+          <path d="M14 30v11M8 35.5h12" stroke="#6b3b22" stroke-width="1.4"/>
+        </g>
+        <g fill="#1f5d39">
+          <path d="M900 102l12 24h-7l11 19h-32l11-19h-7z"/>
+          <path d="M928 110l9 18h-5l8 14h-24l8-14h-5z"/>
+          <path d="M120 128l10 20h-6l9 16h-26l9-16h-6z"/>
+        </g>
+        <g fill="#fdfdff">
+          <path d="M900 102l5.5 11c-2 1.5-4 0-5.5 1.2-1.5-1.2-3.5.3-5.5-1.2z"/>
+          <path d="M928 110l4 8c-1.5 1-3 0-4 .8-1-.8-2.5.2-4-.8z"/>
+          <path d="M120 128l4.6 9.2c-1.7 1.2-3.3 0-4.6 1-1.3-1-2.9.2-4.6-1z"/>
+        </g>
+        <path d="M0 186c200-30 420-34 640-12s420 22 560 4 200-18 240-14V220H0z" fill="url(#kopec-predni)"/>
+        <!-- spodní vlna splývá s pozadím stránky -->
+        <path d="M0 206c240-14 480-16 720-6s480 10 720-2V220H0z" fill="#0f2140"/>
+      </svg>
+    </header>
+
+    <!-- ============================ OBSAH ============================ -->
+    <main class="obsah" id="obsah" tabindex="-1">
+
+      <!-- ---------- 1) ÚČASTNÍCI ---------- -->
+      <section class="karta" id="ucastnici" aria-labelledby="nadpis-ucastnici">
+        <span class="karta__cepice" aria-hidden="true"></span>
+        <svg class="karta__masle" aria-hidden="true" focusable="false"><use href="#i-masle"/></svg>
+        <div class="karta__hlava">
+          <span class="karta__ikona" aria-hidden="true"><svg focusable="false"><use href="#i-pernicek"/></svg></span>
+          <div class="karta__titulky">
+            <p class="karta__krok">Krok 1</p>
+            <h2 class="karta__nadpis" id="nadpis-ucastnici">Účastníci</h2>
+          </div>
+          <p class="karta__odznak" id="pocet-ucastniku" aria-live="polite">0 účastníků</p>
+        </div>
+        <p class="karta__popis">Zapiš jména všech, kdo se letos zapojí. Jména se řadí podle české abecedy a zůstanou uložená i po zavření prohlížeče.</p>
+
+        <form class="formular" id="formular-jmeno" novalidate>
+          <label class="popisek" for="vstup-jmeno">Jméno účastníka</label>
+          <div class="formular__radek">
+            <input class="pole" id="vstup-jmeno" name="jmeno" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Například Šárka" aria-describedby="napoveda-jmeno">
+            <button type="submit" class="tlacitko tlacitko--hul">
+              <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+              <span>Přidat</span>
+            </button>
+          </div>
+          <p class="napoveda" id="napoveda-jmeno">Přidat můžeš i klávesou Enter. Nejvýš 30 znaků, každé jméno jen jednou.</p>
+        </form>
+
+        <ul class="jmenovky" id="seznam-ucastniku" aria-label="Seznam účastníků"></ul>
+        <p class="prazdny-stav" id="prazdni-ucastnici">
+          <svg aria-hidden="true" focusable="false"><use href="#i-darek"/></svg>
+          <span>Zatím tu nikdo není. Přidej první jméno a pod stromečkem začne být veselo.</span>
+        </p>
+      </section>
+
+      <div class="oddelovac" aria-hidden="true">
+        <svg class="oddelovac__vetev" focusable="false"><use href="#i-vetvicka"/></svg>
+        <svg class="oddelovac__stred" focusable="false"><use href="#i-hvezda"/></svg>
+        <svg class="oddelovac__vetev oddelovac__vetev--prava" focusable="false"><use href="#i-vetvicka"/></svg>
+      </div>
+
+      <!-- ---------- 2) VÝJIMKY ---------- -->
+      <section class="karta" id="vyjimky" aria-labelledby="nadpis-vyjimky">
+        <span class="karta__cepice" aria-hidden="true"></span>
+        <svg class="karta__masle" aria-hidden="true" focusable="false"><use href="#i-masle"/></svg>
+        <div class="karta__hlava">
+          <span class="karta__ikona karta__ikona--zelena" aria-hidden="true"><svg focusable="false"><use href="#i-sob"/></svg></span>
+          <div class="karta__titulky">
+            <p class="karta__krok">Krok 2</p>
+            <h2 class="karta__nadpis" id="nadpis-vyjimky">Výjimky</h2>
+          </div>
+          <p class="karta__odznak" id="pocet-vyjimek" aria-live="polite">0 výjimek</p>
+        </div>
+        <p class="karta__popis">Partneři, sourozenci nebo loňské dvojice? Nastav, kdo koho vylosovat nesmí. Výjimka může platit jen jedním směrem, nebo oboustranně.</p>
+
+        <form class="formular formular--vyjimky" id="formular-vyjimka" novalidate>
+          <div class="formular__mrizka">
+            <div class="formular__pole">
+              <label class="popisek" for="vyjimka-kdo">Kdo</label>
+              <select class="pole pole--vyber" id="vyjimka-kdo" name="kdo"></select>
+            </div>
+            <span class="formular__mezi" aria-hidden="true">
+              <svg focusable="false"><use href="#i-zakaz"/></svg>
+            </span>
+            <div class="formular__pole">
+              <label class="popisek" for="vyjimka-koho">nesmí vylosovat koho</label>
+              <select class="pole pole--vyber" id="vyjimka-koho" name="koho"></select>
+            </div>
+          </div>
+          <div class="formular__spodek">
+            <label class="zaskrtavatko" for="vyjimka-oboustranne">
+              <input type="checkbox" id="vyjimka-oboustranne" name="oboustranne">
+              <span class="zaskrtavatko__box" aria-hidden="true"><svg focusable="false"><use href="#i-fajfka"/></svg></span>
+              <span>platí oboustranně</span>
+            </label>
+            <button type="submit" class="tlacitko tlacitko--zelene">
+              <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+              <span>Přidat výjimku</span>
+            </button>
+          </div>
+        </form>
+
+        <ul class="vyjimky" id="seznam-vyjimek" aria-label="Seznam výjimek"></ul>
+        <p class="prazdny-stav" id="prazdne-vyjimky">
+          <svg aria-hidden="true" focusable="false"><use href="#i-vlocka"/></svg>
+          <span>Žádné výjimky. Vylosovat se může kdokoli kromě sebe sama.</span>
+        </p>
+      </section>
+
+      <div class="oddelovac" aria-hidden="true">
+        <svg class="oddelovac__vetev" focusable="false"><use href="#i-vetvicka"/></svg>
+        <svg class="oddelovac__stred oddelovac__stred--pernicek" focusable="false"><use href="#i-pernicek"/></svg>
+        <svg class="oddelovac__vetev oddelovac__vetev--prava" focusable="false"><use href="#i-vetvicka"/></svg>
+      </div>
+
+      <!-- ---------- 3) LOSOVÁNÍ ---------- -->
+      <section class="karta" id="losovani" aria-labelledby="nadpis-losovani">
+        <span class="karta__cepice" aria-hidden="true"></span>
+        <svg class="karta__masle" aria-hidden="true" focusable="false"><use href="#i-masle"/></svg>
+        <div class="karta__hlava">
+          <span class="karta__ikona karta__ikona--zlata" aria-hidden="true"><svg focusable="false"><use href="#i-zvonek"/></svg></span>
+          <div class="karta__titulky">
+            <p class="karta__krok">Krok 3</p>
+            <h2 class="karta__nadpis" id="nadpis-losovani">Losování</h2>
+          </div>
+        </div>
+        <p class="karta__popis">Ježíšek zamíchá jména a každému přidělí jednoho obdarovaného. Nikdo nevylosuje sám sebe ani nikoho ze svých výjimek a každý dostane dárek právě od jednoho člověka. Výsledek zůstane tajný.</p>
+
+        <div class="stav-losovani" id="stav-losovani" aria-live="polite">
+          <div class="stav-losovani__ikona" id="stav-losovani-ikona" aria-hidden="true"><svg focusable="false"><use href="#i-darek"/></svg></div>
+          <div>
+            <p class="stav-losovani__titulek" id="stav-losovani-titulek">Zatím se nelosovalo</p>
+            <p class="stav-losovani__text" id="stav-losovani-text">Přidej aspoň 3 účastníky a pak stiskni tlačítko Losovat.</p>
+          </div>
+        </div>
+
+        <div class="losovani__akce">
+          <button type="button" class="tlacitko tlacitko--hlavni tlacitko--velke" id="tlacitko-losovat">
+            <svg aria-hidden="true" focusable="false"><use href="#i-hvezda"/></svg>
+            <span id="tlacitko-losovat-text">Losovat</span>
+          </button>
+          <p class="napoveda" id="losovani-souhrn">Účastníci: 0, výjimky: 0</p>
+        </div>
+        <p class="hlaska hlaska--chyba" id="losovani-chyba" role="alert" hidden></p>
+      </section>
+
+      <div class="oddelovac" aria-hidden="true">
+        <svg class="oddelovac__vetev" focusable="false"><use href="#i-vetvicka"/></svg>
+        <svg class="oddelovac__stred oddelovac__stred--vlocka" focusable="false"><use href="#i-vlocka"/></svg>
+        <svg class="oddelovac__vetev oddelovac__vetev--prava" focusable="false"><use href="#i-vetvicka"/></svg>
+      </div>
+
+      <!-- ---------- 4) ODHALENÍ ---------- -->
+      <section class="karta" id="odhaleni" aria-labelledby="nadpis-odhaleni">
+        <span class="karta__cepice" aria-hidden="true"></span>
+        <svg class="karta__masle" aria-hidden="true" focusable="false"><use href="#i-masle"/></svg>
+        <div class="karta__hlava">
+          <span class="karta__ikona" aria-hidden="true"><svg focusable="false"><use href="#i-darek"/></svg></span>
+          <div class="karta__titulky">
+            <p class="karta__krok">Krok 4</p>
+            <h2 class="karta__nadpis" id="nadpis-odhaleni">Odhalení po jednom</h2>
+          </div>
+          <p class="karta__odznak" id="pocet-odhalenych" aria-live="polite">Odhaleno 0 z 0</p>
+        </div>
+        <p class="karta__popis">Předávejte si zařízení. Každý vybere své jméno, stiskne tlačítko a v soukromí si přečte, koho obdarovává. Pak výsledek skryje a předá dál.</p>
+
+        <div class="odhaleni-blok" id="odhaleni-blok">
+          <form class="formular" id="formular-odhaleni" novalidate>
+            <label class="popisek" for="odhaleni-jmeno">Kdo jsi?</label>
+            <div class="formular__radek">
+              <select class="pole pole--vyber" id="odhaleni-jmeno" name="odhaleni-jmeno"></select>
+              <button type="submit" class="tlacitko tlacitko--hlavni" id="tlacitko-odhalit">
+                <svg aria-hidden="true" focusable="false"><use href="#i-oko"/></svg>
+                <span>Odhalit můj dárek</span>
+              </button>
+            </div>
+            <p class="napoveda">Než stiskneš tlačítko, ujisti se, že se ti nikdo nedívá přes rameno.</p>
+          </form>
+
+          <h3 class="podnadpis">Kdo už se podíval</h3>
+          <ul class="prehled-odhaleni" id="prehled-odhaleni" aria-label="Přehled, kdo už se podíval"></ul>
+        </div>
+        <p class="prazdny-stav" id="odhaleni-prazdne">
+          <svg aria-hidden="true" focusable="false"><use href="#i-obalka"/></svg>
+          <span id="odhaleni-prazdne-text">Nejdřív je potřeba vylosovat dvojice. Pak se tu každý dozví, koho obdarovává.</span>
+        </p>
+      </section>
+
+      <div class="oddelovac" aria-hidden="true">
+        <svg class="oddelovac__vetev" focusable="false"><use href="#i-vetvicka"/></svg>
+        <svg class="oddelovac__stred oddelovac__stred--sob" focusable="false"><use href="#i-sob"/></svg>
+        <svg class="oddelovac__vetev oddelovac__vetev--prava" focusable="false"><use href="#i-vetvicka"/></svg>
+      </div>
+
+      <!-- ---------- 5) PRAVIDLA ---------- -->
+      <section class="karta karta--pravidla" id="pravidla" aria-labelledby="nadpis-pravidla">
+        <span class="karta__cepice" aria-hidden="true"></span>
+        <svg class="karta__masle" aria-hidden="true" focusable="false"><use href="#i-masle"/></svg>
+        <div class="karta__hlava">
+          <span class="karta__ikona karta__ikona--zelena" aria-hidden="true"><svg focusable="false"><use href="#i-stromecek"/></svg></span>
+          <div class="karta__titulky">
+            <p class="karta__krok">Než začnete nakupovat</p>
+            <h2 class="karta__nadpis" id="nadpis-pravidla">Pravidla výměny dárků</h2>
+          </div>
+        </div>
+
+        <div class="pravidla">
+          <article class="pravidlo">
+            <span class="pravidlo__ikona pravidlo__ikona--cervena" aria-hidden="true"><svg focusable="false"><use href="#i-visacka"/></svg></span>
+            <div>
+              <h3 class="pravidlo__nadpis">Cenový limit a tipy na dárek</h3>
+              <p>Dárek by měl stát <strong>300 až 500 Kč</strong>, aby si nikdo nepřipadal ochuzený ani zavázaný. Osvědčují se domácí cukroví nebo perníčky, dobrá kniha, teplé ponožky, vonná svíčka, deskovka, poukázka na zážitek nebo cokoli vlastnoručně vyrobeného. Nevíš si rady? Nenápadně se vyptávej a poslouchej, o čem kdo během prosince sní.</p>
+            </div>
+          </article>
+          <article class="pravidlo">
+            <span class="pravidlo__ikona pravidlo__ikona--zelena" aria-hidden="true"><svg focusable="false"><use href="#i-svicka"/></svg></span>
+            <div>
+              <h3 class="pravidlo__nadpis">Termín a způsob předání</h3>
+              <p>Dárek zabal a označ <strong>jménem obdarovaného</strong>, nikoli svým. Nejpozději ve <strong>středu 23. 12. 2026</strong> ho nenápadně ulož do společné velké krabice u stromečku. Na Štědrý den ji Ježíšek přenese pod stromeček, takže nikdo neuvidí, kdo co přinesl.</p>
+            </div>
+          </article>
+          <article class="pravidlo">
+            <span class="pravidlo__ikona pravidlo__ikona--modra" aria-hidden="true"><svg focusable="false"><use href="#i-obalka"/></svg></span>
+            <div>
+              <h3 class="pravidlo__nadpis">Zachování tajemství</h3>
+              <p>Koho obdarováváš, je jen tvoje tajemství. Neprozrazuj ho ani nejlepší kamarádce, ani mámě u plotny. Svůj výsledek si odhal o samotě, hned ho skryj a předej zařízení dál. Kdo se prořekne, peče příští rok vanilkové rohlíčky pro všechny.</p>
+            </div>
+          </article>
+          <article class="pravidlo">
+            <span class="pravidlo__ikona pravidlo__ikona--zlata" aria-hidden="true"><svg focusable="false"><use href="#i-zvonek"/></svg></span>
+            <div>
+              <h3 class="pravidlo__nadpis">Česká tradice</h3>
+              <p>U nás dárky nenosí Santa Claus, ale <strong>Ježíšek</strong>. Nikdo ho nikdy neviděl, a přesto vždycky stihne nadělit. Dárky se rozbalují až po štědrovečerní večeři s rybí polévkou, kaprem a bramborovým salátem, ve chvíli, kdy <strong>zazvoní zvoneček</strong>. Do té doby se pod stromeček ani nenahlíží.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================== PATIČKA =========================== -->
+    <footer class="paticka">
+      <div class="paticka__ozdoby" aria-hidden="true">
+        <svg focusable="false"><use href="#i-svicka"/></svg>
+        <svg focusable="false"><use href="#i-hvezda"/></svg>
+        <svg focusable="false"><use href="#i-svicka"/></svg>
+      </div>
+      <p class="paticka__autor">&copy; 2026 Antonín Kordík</p>
+      <p>Vytvořeno pomocí AI: Claude Code (cloudové prostředí claude.ai/code), model Claude Opus 5.5 (claude-opus-5-5)</p>
+      <p>Počet promptů: přibližně 1 prompt</p>
+    </footer>
+  </div>
+
+  <!-- Oblast pro toasty (hlášky) – čtečky obrazovky je přečtou díky aria-live -->
+  <div class="toasty" id="toasty" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ===================== POTVRZOVACÍ MODÁLNÍ OKNO ===================== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__pozadi" id="modal-pozadi"></div>
+    <div class="modal__okno" role="dialog" aria-modal="true" aria-labelledby="modal-nadpis" aria-describedby="modal-text">
+      <svg class="modal__cesmina" aria-hidden="true" focusable="false"><use href="#i-cesmina"/></svg>
+      <span class="modal__ikona" aria-hidden="true"><svg focusable="false"><use href="#i-zvonek"/></svg></span>
+      <h2 class="modal__nadpis" id="modal-nadpis">Potvrzení</h2>
+      <p class="modal__text" id="modal-text"></p>
+      <div class="modal__akce">
+        <button type="button" class="tlacitko tlacitko--vedlejsi" id="modal-zrusit">Zrušit</button>
+        <button type="button" class="tlacitko tlacitko--hlavni" id="modal-potvrdit">Potvrdit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ODHALENÍ: DÁREK A PŘÁNÍ ===================== -->
+  <div class="rozbaleni" id="rozbaleni" hidden>
+    <div class="rozbaleni__pozadi" aria-hidden="true"></div>
+    <canvas class="rozbaleni__konfety" id="konfety" aria-hidden="true"></canvas>
+    <div class="rozbaleni__scena" role="dialog" aria-modal="true" aria-labelledby="prani-vysledek" tabindex="-1" id="rozbaleni-scena">
+      <!-- Dárková krabice, ze které odletí víko -->
+      <div class="darek" aria-hidden="true">
+        <svg class="darek__svg" viewBox="0 0 260 260" focusable="false">
+          <defs>
+            <radialGradient id="darek-zare" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="darek-krabice" x1="0" x2="1">
+              <stop offset="0" stop-color="#8f0f1a"/>
+              <stop offset=".45" stop-color="#cc1b2c"/>
+              <stop offset="1" stop-color="#8f0f1a"/>
+            </linearGradient>
+            <linearGradient id="darek-viko" x1="0" x2="1">
+              <stop offset="0" stop-color="#a3121f"/>
+              <stop offset=".45" stop-color="#e0283a"/>
+              <stop offset="1" stop-color="#a3121f"/>
+            </linearGradient>
+            <linearGradient id="darek-stuha" x1="0" x2="1">
+              <stop offset="0" stop-color="#b98a26"/>
+              <stop offset=".5" stop-color="#f6d77e"/>
+              <stop offset="1" stop-color="#b98a26"/>
+            </linearGradient>
+          </defs>
+          <circle class="darek__zare" cx="130" cy="140" r="125" fill="url(#darek-zare)"/>
+          <g class="darek__telo">
+            <rect x="48" y="122" width="164" height="118" rx="6" fill="url(#darek-krabice)"/>
+            <g fill="#ffd9dd" opacity=".35">
+              <circle cx="70" cy="150" r="3"/><circle cx="92" cy="196" r="3"/><circle cx="74" cy="222" r="2.5"/>
+              <circle cx="168" cy="146" r="3"/><circle cx="190" cy="190" r="3"/><circle cx="160" cy="222" r="2.5"/>
+            </g>
+            <rect x="118" y="122" width="24" height="118" fill="url(#darek-stuha)"/>
+            <rect x="48" y="122" width="164" height="10" fill="#000" opacity=".18"/>
+          </g>
+          <g class="darek__viko">
+            <rect x="38" y="92" width="184" height="36" rx="6" fill="url(#darek-viko)"/>
+            <rect x="116" y="92" width="28" height="36" fill="url(#darek-stuha)"/>
+            <path d="M130 94C116 66 82 56 78 72c-4 14 22 24 52 22z" fill="#f0c75e" stroke="#b98a26" stroke-width="2"/>
+            <path d="M130 94c14-28 48-38 52-22 4 14-22 24-52 22z" fill="#f0c75e" stroke="#b98a26" stroke-width="2"/>
+            <ellipse cx="130" cy="93" rx="10" ry="9" fill="#f6d77e" stroke="#b98a26" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Kartička jako vánoční přání -->
+      <article class="prani" id="prani">
+        <svg class="prani__roh prani__roh--levy" aria-hidden="true" focusable="false"><use href="#i-cesmina"/></svg>
+        <svg class="prani__roh prani__roh--pravy" aria-hidden="true" focusable="false"><use href="#i-cesmina"/></svg>
+        <p class="prani__pro">Tajný Ježíšek 2026 · kartička pro: <span id="prani-pro"></span></p>
+        <svg class="prani__hvezda" aria-hidden="true" focusable="false"><use href="#i-hvezda"/></svg>
+        <p class="prani__vysledek" id="prani-vysledek">
+          <span class="prani__uvod">Letos obdarováváš:</span>
+          <strong class="prani__jmeno" id="prani-jmeno"></strong>
+        </p>
+        <p class="prani__text">Vyber dárek za 300 až 500 Kč, zabal ho s láskou a do Štědrého večera mlč jako zamrzlý rybník.</p>
+        <div class="prani__akce">
+          <button type="button" class="tlacitko tlacitko--vedlejsi" id="tlacitko-kopirovat">
+            <svg aria-hidden="true" focusable="false"><use href="#i-kopirovat"/></svg>
+            <span id="tlacitko-kopirovat-text">Zkopírovat vzkaz</span>
+          </button>
+          <button type="button" class="tlacitko tlacitko--hul" id="tlacitko-skryt">
+            <svg aria-hidden="true" focusable="false"><use href="#i-skryt"/></svg>
+            <span>Skrýt a předat dalšímu</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
