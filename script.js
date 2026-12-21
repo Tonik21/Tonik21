@@ -14,9 +14,9 @@
   const PREDPONA = 'tajnyJezisek2026_';
   const KLIC = {
     ucastnici: PREDPONA + 'ucastnici',
-    vyjimky: PREDPONA + 'vyjimky',
     losovani: PREDPONA + 'losovani',
-    snih: PREDPONA + 'snih'
+    snih: PREDPONA + 'snih',
+    animace: PREDPONA + 'animace'
   };
 
   const MAX_DELKA_JMENA = 30;
@@ -40,7 +40,6 @@
   // Tvary slov pro české skloňování podle počtu: [1, 2–4, 0 a 5+]
   const TVARY = {
     ucastnik: ['účastník', 'účastníci', 'účastníků'],
-    vyjimka: ['výjimka', 'výjimky', 'výjimek'],
     den: ['den', 'dny', 'dní'],
     hodina: ['hodina', 'hodiny', 'hodin'],
     minuta: ['minuta', 'minuty', 'minut'],
@@ -444,32 +443,18 @@
 
   const stav = {
     ucastnici: [],       // seřazená jména
-    vyjimky: [],         // { kdo, koho, oboustranne }
     losovani: null,      // null | { typ: 'platne', cas, podpis, dvojice: Map, videli: Set } | { typ: 'zneplatnene', cas }
     posledniPridany: ''  // klíč jména, které se má animovaně objevit
   };
 
-  // Množina orientovaných zakázaných dvojic
-  function zakazaneDvojice(vyjimky) {
-    const mnozina = new Set();
-    for (const v of vyjimky) {
-      mnozina.add(klicDvojice(v.kdo, v.koho));
-      if (v.oboustranne) mnozina.add(klicDvojice(v.koho, v.kdo));
-    }
-    return mnozina;
+  // Aplikace nemá výjimky: zakázané je jen vylosovat sám sebe (to hlídá algoritmus)
+  function bezZakazu() {
+    return false;
   }
 
-  function vytvorTestZakazu(vyjimky) {
-    const mnozina = zakazaneDvojice(vyjimky);
-    return function (kdo, koho) {
-      return mnozina.has(klicDvojice(kdo, koho));
-    };
-  }
-
-  // Otisk aktuálních účastníků a výjimek
+  // Otisk aktuálních účastníků (prázdný seznam na konci zůstal kvůli zpětné kompatibilitě uložených losování)
   function podpisDat() {
-    const dvojice = Array.from(zakazaneDvojice(stav.vyjimky)).sort();
-    return otisk(JSON.stringify([stav.ucastnici.slice().sort(), dvojice]));
+    return otisk(JSON.stringify([stav.ucastnici.slice().sort(), []]));
   }
 
   function jePlatneLosovani() {
@@ -479,10 +464,6 @@
   // --- Ukládání ---
   function ulozUcastniky() {
     ulozDoUloziste(KLIC.ucastnici, JSON.stringify(stav.ucastnici));
-  }
-
-  function ulozVyjimky() {
-    ulozDoUloziste(KLIC.vyjimky, JSON.stringify(stav.vyjimky));
   }
 
   function ulozLosovani() {
@@ -539,29 +520,8 @@
       hlaseni.push('Uložený seznam účastníků byl poškozený, proto byl opraven.');
     }
 
-    // Výjimky
-    const nactenoV = nactiJson(KLIC.vyjimky, []);
-    let opravenoV = nactenoV.poskozeno || !Array.isArray(nactenoV.hodnota);
-    const surove = Array.isArray(nactenoV.hodnota) ? nactenoV.hodnota : [];
-    const vsichni = new Set(stav.ucastnici);
-    const vyjimky = [];
-    for (const v of surove) {
-      const platna = v && typeof v === 'object' &&
-        typeof v.kdo === 'string' && typeof v.koho === 'string' &&
-        vsichni.has(v.kdo) && vsichni.has(v.koho) && v.kdo !== v.koho;
-      if (!platna) { opravenoV = true; continue; }
-      const nova = { kdo: v.kdo, koho: v.koho, oboustranne: v.oboustranne === true };
-      const existujici = zakazaneDvojice(vyjimky);
-      const pokryto = existujici.has(klicDvojice(nova.kdo, nova.koho)) &&
-        (!nova.oboustranne || existujici.has(klicDvojice(nova.koho, nova.kdo)));
-      if (pokryto) { opravenoV = true; continue; }
-      vyjimky.push(nova);
-    }
-    stav.vyjimky = seradVyjimky(vyjimky);
-    if (opravenoV) {
-      ulozVyjimky();
-      hlaseni.push('Uložené výjimky byly poškozené nebo neplatné, proto byly opraveny.');
-    }
+    // Výjimky ze starší verze aplikace už se nepoužívají, uklidíme je
+    smazZUloziste(PREDPONA + 'vyjimky');
 
     // Losování (Base64)
     stav.losovani = null;
@@ -579,8 +539,8 @@
         if (data.podpis !== podpisDat()) {
           stav.losovani = { typ: 'zneplatnene', cas: Date.now() };
           ulozLosovani();
-          hlaseni.push('Účastníci nebo výjimky se od posledního losování změnili, proto bylo losování zneplatněno.');
-        } else if (jsouPlatneDvojice(data.dvojice, stav.ucastnici, vytvorTestZakazu(stav.vyjimky))) {
+          hlaseni.push('Účastníci se od posledního losování změnili, proto bylo losování zneplatněno.');
+        } else if (jsouPlatneDvojice(data.dvojice, stav.ucastnici, bezZakazu)) {
           const videli = new Set();
           if (Array.isArray(data.videli)) {
             for (const jmeno of data.videli) {
@@ -604,12 +564,6 @@
       }
     }
     return hlaseni;
-  }
-
-  function seradVyjimky(vyjimky) {
-    return vyjimky.slice().sort(function (a, b) {
-      return razeni.compare(a.kdo, b.kdo) || razeni.compare(a.koho, b.koho);
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -636,20 +590,14 @@
     snihPlatno: $('#snih'),
     prepinacSnihu: $('#prepinac-snihu'),
     prepinacSnihuText: $('#prepinac-snihu-text'),
+    prepinacAnimace: $('#prepinac-animace'),
+    prepinacAnimaceText: $('#prepinac-animace-text'),
     // účastníci
     formularJmeno: $('#formular-jmeno'),
     vstupJmeno: $('#vstup-jmeno'),
     seznamUcastniku: $('#seznam-ucastniku'),
     prazdniUcastnici: $('#prazdni-ucastnici'),
     pocetUcastniku: $('#pocet-ucastniku'),
-    // výjimky
-    formularVyjimka: $('#formular-vyjimka'),
-    vyjimkaKdo: $('#vyjimka-kdo'),
-    vyjimkaKoho: $('#vyjimka-koho'),
-    vyjimkaOboustranne: $('#vyjimka-oboustranne'),
-    seznamVyjimek: $('#seznam-vyjimek'),
-    prazdneVyjimky: $('#prazdne-vyjimky'),
-    pocetVyjimek: $('#pocet-vyjimek'),
     // losování
     stavLosovani: $('#stav-losovani'),
     stavLosovaniIkona: $('#stav-losovani-ikona'),
@@ -1112,6 +1060,43 @@
     else Snih.vypni();
   }
 
+  // Animace ladovské krajiny (sáňkař, medvěd, yetti). Výchozí stav je zapnuto,
+  // volbu si aplikace pamatuje. Při vypnutí krajina zůstane jako klidný obrázek.
+  function nastavAnimaci(zapnuto) {
+    el.prepinacAnimace.setAttribute('aria-pressed', zapnuto ? 'true' : 'false');
+    el.prepinacAnimaceText.textContent = zapnuto ? 'Animace: zapnuto' : 'Animace: vypnuto';
+    document.documentElement.classList.toggle('bez-animace', !zapnuto);
+  }
+
+  function inicializujAnimaci() {
+    const hodnota = nactiZUloziste(KLIC.animace);
+    if (hodnota !== null && hodnota !== 'zapnuto' && hodnota !== 'vypnuto') smazZUloziste(KLIC.animace);
+    nastavAnimaci(hodnota !== 'vypnuto');
+    el.prepinacAnimace.addEventListener('click', function () {
+      const zapnout = el.prepinacAnimace.getAttribute('aria-pressed') !== 'true';
+      nastavAnimaci(zapnout);
+      ulozDoUloziste(KLIC.animace, zapnout ? 'zapnuto' : 'vypnuto');
+    });
+    prizpusobPanorama();
+  }
+
+  // Výřez krajiny: na úzké obrazovce vyplnit výšku a oříznout boky,
+  // na široké ukázat celý obrázek (krajina za okraji výřezu doplní boky).
+  function prizpusobPanorama() {
+    const panorama = $('#panorama');
+    if (!panorama) return;
+    const sirka = panorama.clientWidth;
+    const vyska = panorama.clientHeight;
+    if (!sirka || !vyska) return;
+    const svg = panorama.querySelector('svg');
+    const box = svg && svg.viewBox && svg.viewBox.baseVal;
+    if (!box || !box.width || !box.height) return;
+    const rezim = sirka / vyska > box.width / box.height ? 'xMidYMax meet' : 'xMidYMax slice';
+    panorama.querySelectorAll('svg').forEach(function (s) {
+      if (s.getAttribute('preserveAspectRatio') !== rezim) s.setAttribute('preserveAspectRatio', rezim);
+    });
+  }
+
   function inicializujSnih() {
     const volba = nactiVolbuSnihu();
     // bez uložené volby respektujeme omezený pohyb v systému
@@ -1159,7 +1144,7 @@
     if (byloPlatne) {
       stav.losovani = { typ: 'zneplatnene', cas: Date.now() };
       ulozLosovani();
-      ukazToast('Losování bylo zneplatněno, protože se změnili účastníci nebo výjimky. Až budete připraveni, vylosujte znovu.', 'varovani');
+      ukazToast('Losování bylo zneplatněno, protože se změnili účastníci. Až budete připraveni, vylosujte znovu.', 'varovani');
     }
     vykresliVse();
     return true;
@@ -1212,20 +1197,10 @@
     el.vstupJmeno.focus();
   }
 
-  // Odebere jméno i všechny jeho výjimky
+  // Odebere jméno ze seznamu
   function odeberUcastnika(jmeno) {
-    const puvodniPocet = stav.vyjimky.length;
     stav.ucastnici = stav.ucastnici.filter(function (j) { return j !== jmeno; });
-    stav.vyjimky = stav.vyjimky.filter(function (v) { return v.kdo !== jmeno && v.koho !== jmeno; });
     ulozUcastniky();
-    ulozVyjimky();
-    return puvodniPocet - stav.vyjimky.length;
-  }
-
-  function textSmazanychVyjimek(pocet) {
-    if (pocet === 1) return ' Smazána byla i 1 související výjimka.';
-    if (pocet >= 2 && pocet <= 4) return ' Smazány byly i ' + pocet + ' související výjimky.';
-    return ' Smazáno bylo i ' + pocet + ' souvisejících výjimek.';
   }
 
   // Animace odchodu jmenovky (s pojistkou pro omezený pohyb)
@@ -1253,17 +1228,16 @@
     if (polozka.classList.contains('jmenovka--odchazi')) return;
     // pořadí jmenovky, aby šel fokus po odebrání na sousední
     const puvodniIndex = Array.prototype.indexOf.call(el.seznamUcastniku.children, polozka);
-    let smazanoVyjimek = 0;
 
     const provedeno = await provedZmenu(function () {
-      smazanoVyjimek = odeberUcastnika(jmeno);
+      odeberUcastnika(jmeno);
       return true;
     }, function () {
       return animujOdchod(polozka);
     });
     if (!provedeno) return;
 
-    ukazToast('Jméno „' + jmeno + '“ bylo odebráno.' + (smazanoVyjimek ? textSmazanychVyjimek(smazanoVyjimek) : ''), 'info');
+    ukazToast('Jméno „' + jmeno + '“ bylo odebráno.', 'info');
 
     // fokus na jmenovku, která se posunula na stejné místo, jinak do pole pro jméno
     const tlacitka = el.seznamUcastniku.querySelectorAll('.tlacitko-ikona');
@@ -1309,143 +1283,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     15) VÝJIMKY
-     ------------------------------------------------------------------------ */
-
-  // Naplní rozbalovací seznam jmény a zachová výběr, pokud to jde
-  function naplnVyber(vyber, zastupnyText, zakazaneJmeno) {
-    const puvodni = vyber.value;
-    const fragment = document.createDocumentFragment();
-    const zastupna = vytvorPrvek('option', '', zastupnyText);
-    zastupna.value = '';
-    fragment.appendChild(zastupna);
-    stav.ucastnici.forEach(function (jmeno) {
-      const moznost = vytvorPrvek('option', '', jmeno);
-      moznost.value = jmeno;
-      if (zakazaneJmeno && jmeno === zakazaneJmeno) moznost.disabled = true;
-      fragment.appendChild(moznost);
-    });
-    vyber.replaceChildren(fragment);
-    const lzeZachovat = stav.ucastnici.indexOf(puvodni) !== -1 && puvodni !== zakazaneJmeno;
-    vyber.value = lzeZachovat ? puvodni : '';
-  }
-
-  function vykresliVyberyVyjimek() {
-    naplnVyber(el.vyjimkaKdo, 'Vyber osobu', '');
-    naplnVyber(el.vyjimkaKoho, 'Vyber osobu', el.vyjimkaKdo.value);
-  }
-
-  async function priPridaniVyjimky(udalost) {
-    udalost.preventDefault();
-    const kdo = el.vyjimkaKdo.value;
-    const koho = el.vyjimkaKoho.value;
-    const oboustranne = el.vyjimkaOboustranne.checked;
-
-    if (stav.ucastnici.length < 2) {
-      ukazToast('Výjimky jde nastavit, až budou v seznamu aspoň 2 účastníci.', 'info');
-      el.vstupJmeno.focus();
-      return;
-    }
-    if (!kdo || !koho) {
-      ukazToast('Vyber v obou seznamech, kdo koho nesmí vylosovat.', 'chyba');
-      (!kdo ? el.vyjimkaKdo : el.vyjimkaKoho).focus();
-      return;
-    }
-    if (kdo === koho) {
-      ukazToast('Na obou stranách je stejná osoba. Sám sebe nevylosuje nikdo už z principu, vyber prosím dva různé lidi.', 'chyba');
-      el.vyjimkaKoho.focus();
-      return;
-    }
-    const zakazane = zakazaneDvojice(stav.vyjimky);
-    const uzExistuje = zakazane.has(klicDvojice(kdo, koho)) &&
-      (!oboustranne || zakazane.has(klicDvojice(koho, kdo)));
-    if (uzExistuje) {
-      ukazToast('Tahle výjimka už v seznamu je.', 'chyba');
-      return;
-    }
-
-    let rozsireno = false;
-    const provedeno = await provedZmenu(function () {
-      if (oboustranne) {
-        // oboustranná výjimka nahradí jednosměrné výjimky mezi stejnou dvojicí
-        const puvodniPocet = stav.vyjimky.length;
-        stav.vyjimky = stav.vyjimky.filter(function (v) {
-          return !((v.kdo === kdo && v.koho === koho) || (v.kdo === koho && v.koho === kdo));
-        });
-        rozsireno = stav.vyjimky.length !== puvodniPocet;
-      }
-      stav.vyjimky = seradVyjimky(stav.vyjimky.concat({ kdo: kdo, koho: koho, oboustranne: oboustranne }));
-      ulozVyjimky();
-      return true;
-    });
-    if (!provedeno) return;
-
-    if (rozsireno) {
-      ukazToast('Výjimka mezi jmény „' + kdo + '“ a „' + koho + '“ teď platí oboustranně.', 'uspech');
-    } else {
-      ukazToast('Výjimka přidána: „' + kdo + '“ nesmí vylosovat „' + koho + '“' + (oboustranne ? ' a naopak.' : '.'), 'uspech');
-    }
-    el.vyjimkaKdo.value = '';
-    vykresliVyberyVyjimek();
-    el.vyjimkaOboustranne.checked = false;
-
-    // upozornění, pokud by s novou výjimkou už losování nešlo
-    if (stav.ucastnici.length >= MIN_UCASTNIKU) {
-      const zkouska = vylosujDvojice(stav.ucastnici, vytvorTestZakazu(stav.vyjimky));
-      if (!zkouska.ok) ukazToast('S touto výjimkou už losování nepůjde. ' + zkouska.duvod, 'varovani');
-    }
-  }
-
-  async function priSmazaniVyjimky(vyjimka) {
-    const provedeno = await provedZmenu(function () {
-      const pred = stav.vyjimky.length;
-      stav.vyjimky = stav.vyjimky.filter(function (v) { return v !== vyjimka; });
-      if (stav.vyjimky.length === pred) return false;
-      ulozVyjimky();
-      return true;
-    });
-    if (provedeno) {
-      ukazToast('Výjimka byla smazána.', 'info');
-      const tlacitka = el.seznamVyjimek.querySelectorAll('.tlacitko-ikona');
-      if (tlacitka.length) tlacitka[0].focus();
-      else el.vyjimkaKdo.focus();
-    }
-  }
-
-  function vykresliVyjimky() {
-    const fragment = document.createDocumentFragment();
-    stav.vyjimky.forEach(function (v) {
-      const polozka = vytvorPrvek('li', 'vyjimka' + (v.oboustranne ? ' vyjimka--obousmerna' : ''));
-      const osoby = vytvorPrvek('div', 'vyjimka__osoby');
-      osoby.appendChild(vytvorPrvek('span', 'vyjimka__jmeno', v.kdo));
-      osoby.appendChild(vytvorIkonu(v.oboustranne ? 'i-oboustranne' : 'i-sipka', 'vyjimka__sipka'));
-      osoby.appendChild(vytvorPrvek('span', 'jen-ctecka', v.oboustranne ? ' a ' : ' nesmí vylosovat '));
-      osoby.appendChild(vytvorPrvek('span', 'vyjimka__jmeno', v.koho));
-      osoby.appendChild(vytvorPrvek('span', 'jen-ctecka', v.oboustranne ? ' se nesmí vylosovat navzájem. ' : '. '));
-      osoby.appendChild(vytvorPrvek('span', 'vyjimka__typ', v.oboustranne ? 'oboustranně' : 'jednosměrně'));
-      polozka.appendChild(osoby);
-
-      const tlacitko = vytvorPrvek('button', 'tlacitko-ikona');
-      tlacitko.type = 'button';
-      tlacitko.setAttribute('aria-label', 'Smazat výjimku: ' + v.kdo + (v.oboustranne ? ' a ' + v.koho + ' navzájem' : ' nesmí vylosovat ' + v.koho));
-      tlacitko.setAttribute('title', 'Smazat výjimku');
-      tlacitko.appendChild(vytvorIkonu('i-kos'));
-      tlacitko.addEventListener('click', function () {
-        priSmazaniVyjimky(v);
-      });
-      polozka.appendChild(tlacitko);
-      fragment.appendChild(polozka);
-    });
-    el.seznamVyjimek.replaceChildren(fragment);
-
-    const pocet = stav.vyjimky.length;
-    el.pocetVyjimek.textContent = sPoctem(pocet, TVARY.vyjimka);
-    el.prazdneVyjimky.hidden = pocet > 0;
-    el.seznamVyjimek.hidden = pocet === 0;
-  }
-
-  /* ------------------------------------------------------------------------
-     16) LOSOVÁNÍ
+     15) LOSOVÁNÍ
      ------------------------------------------------------------------------ */
 
   function formatujCas(casMs) {
@@ -1464,7 +1302,7 @@
 
   function vykresliLosovani() {
     const pocet = stav.ucastnici.length;
-    el.losovaniSouhrn.textContent = 'Účastníci: ' + pocet + ' · Výjimky: ' + stav.vyjimky.length;
+    el.losovaniSouhrn.textContent = 'Účastníci: ' + pocet;
     el.stavLosovani.classList.remove('stav-losovani--hotovo', 'stav-losovani--zneplatneno');
 
     if (jePlatneLosovani()) {
@@ -1478,7 +1316,7 @@
       el.stavLosovani.classList.add('stav-losovani--zneplatneno');
       nastavIkonuStavu('i-zvonek');
       el.stavLosovaniTitulek.textContent = 'Losování bylo zneplatněno';
-      el.stavLosovaniText.textContent = 'Po losování se změnili účastníci nebo výjimky, a tak původní dvojice už neplatí. Až budete připraveni, vylosujte znovu.';
+      el.stavLosovaniText.textContent = 'Po losování se změnili účastníci, a tak původní dvojice už neplatí. Až budete připraveni, vylosujte znovu.';
       el.tlacitkoLosovatText.textContent = 'Losovat znovu';
     } else {
       nastavIkonuStavu('i-darek');
@@ -1498,7 +1336,7 @@
 
   async function priLosovani() {
     // nejdřív rychlá kontrola, ať se zbytečně neptáme
-    const predbezne = vylosujDvojice(stav.ucastnici, vytvorTestZakazu(stav.vyjimky));
+    const predbezne = vylosujDvojice(stav.ucastnici, bezZakazu);
     if (!predbezne.ok) {
       ukazChybuLosovani(predbezne.duvod);
       ukazToast(predbezne.duvod, 'chyba');
@@ -1514,7 +1352,7 @@
       fokusNaZruseni: true
     } : {
       nadpis: 'Spustit losování?',
-      text: 'Ježíšek rozdělí dárky. Účastníci: ' + stav.ucastnici.length + ', výjimky: ' + stav.vyjimky.length +
+      text: 'Ježíšek rozdělí dárky. Účastníci: ' + stav.ucastnici.length +
         '. Výsledek nikdo neuvidí celý – každý si pak odhalí jen svého obdarovaného.',
       potvrdit: 'Losovat',
       zrusit: 'Ještě ne'
@@ -1522,7 +1360,7 @@
     if (!souhlas) return;
 
     // samotné losování (vždy nové, nezávislé na předběžné kontrole)
-    const vysledek = vylosujDvojice(stav.ucastnici, vytvorTestZakazu(stav.vyjimky));
+    const vysledek = vylosujDvojice(stav.ucastnici, bezZakazu);
     if (!vysledek.ok) {
       ukazChybuLosovani(vysledek.duvod);
       ukazToast(vysledek.duvod, 'chyba');
@@ -1538,11 +1376,11 @@
     ulozLosovani();
     el.losovaniChyba.hidden = true;
     vykresliVse();
-    ukazToast('Vylosováno! Teď si každý po jednom odhalí, koho obdarovává (krok 4).', 'uspech');
+    ukazToast('Vylosováno! Teď si každý po jednom odhalí, koho obdarovává (krok 3).', 'uspech');
   }
 
   /* ------------------------------------------------------------------------
-     17) BEZPEČNÉ ODHALENÍ PO JEDNOM
+     16) BEZPEČNÉ ODHALENÍ PO JEDNOM
      ------------------------------------------------------------------------ */
 
   function vykresliOdhaleni() {
@@ -1881,13 +1719,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     18) VYKRESLENÍ A INICIALIZACE
+     17) VYKRESLENÍ A INICIALIZACE
      ------------------------------------------------------------------------ */
 
   function vykresliVse() {
     vykresliUcastniky();
-    vykresliVyberyVyjimek();
-    vykresliVyjimky();
     vykresliLosovani();
     vykresliOdhaleni();
   }
@@ -1896,11 +1732,6 @@
     el.formularJmeno.addEventListener('submit', priPridaniJmena);
     el.vstupJmeno.addEventListener('input', function () {
       el.vstupJmeno.removeAttribute('aria-invalid');
-    });
-
-    el.formularVyjimka.addEventListener('submit', priPridaniVyjimky);
-    el.vyjimkaKdo.addEventListener('change', function () {
-      naplnVyber(el.vyjimkaKoho, 'Vyber osobu', el.vyjimkaKdo.value);
     });
 
     el.tlacitkoLosovat.addEventListener('click', priLosovani);
@@ -1941,6 +1772,7 @@
       clearTimeout(casovacVelikosti);
       casovacVelikosti = setTimeout(function () {
         Snih.prizpusob();
+        prizpusobPanorama();
         if (window.innerWidth !== posledniSirka) {
           posledniSirka = window.innerWidth;
           vykresliGirlandu();
@@ -1954,6 +1786,7 @@
     vytvorHvezdy();
     vykresliGirlandu();
     inicializujSnih();
+    inicializujAnimaci();
     spustOdpocet();
     navesUdalosti();
     vykresliVse();

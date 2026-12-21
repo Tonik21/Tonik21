@@ -300,6 +300,13 @@ svg {
   padding: 0 1.5rem;
 }
 
+.hlavicka__prepinace {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
 .hlavicka__lista {
   display: flex;
   align-items: center;
@@ -363,6 +370,12 @@ svg {
 .prepinac-snihu[aria-pressed="true"] .prepinac-snihu__ikona {
   background: rgba(127, 212, 255, .28);
   transform: rotate(60deg);
+}
+
+/* sáňky se neotáčejí, jen se rozsvítí zlatě */
+.prepinac-animace[aria-pressed="true"] .prepinac-snihu__ikona {
+  background: rgba(243, 210, 122, .3);
+  transform: none;
 }
 
 .prepinac-snihu[aria-pressed="false"] .prepinac-snihu__ikona {
@@ -653,11 +666,14 @@ svg {
    Dvě vrstvy SVG se stejným výřezem: statická krajina a nad ní animované postavy.
    Jeden cyklus trvá 26 sekund: sáňkař sjíždí kopec, ze závěje se vynoří lední medvěd
    a sáňkaře spolkne, pak vyříhne jeho kulich. Nakonec přijde yetti, kulich si nasadí,
-   zamává a odkráčí. */
+   zamává a odkráčí. Animaci jde vypnout přepínačem v horní liště
+   (třída bez-animace na <html>), výchozí stav je zapnuto.
+   Výřez SVG nastavuje script.js: na úzkých obrazovkách "slice" (ořízne se jen do stran),
+   na širokých "meet" (nic se neořízne a krajina pokračuje i za okraje výřezu). */
 .panorama {
   position: relative;
   z-index: 0;
-  height: clamp(190px, 25vw, 360px);
+  height: clamp(210px, 27vw, 430px);
   margin-top: -1.5rem;
   pointer-events: none;
 }
@@ -672,6 +688,7 @@ svg {
 }
 
 .p-anim {
+  animation-delay: -4s;
   animation-duration: 26s;
   animation-iteration-count: infinite;
   animation-timing-function: linear;
@@ -722,9 +739,14 @@ svg {
 }
 
 @keyframes vranyLet {
-  0% { transform: translate(1520px, 70px); }
-  50% { transform: translate(700px, 40px); }
-  100% { transform: translate(-120px, 80px); }
+  0% { transform: translate(2300px, 40px); }
+  50% { transform: translate(700px, 0); }
+  100% { transform: translate(-900px, 50px); }
+}
+
+/* přepínač animace vypnul: krajina zůstane jako klidný obrázek */
+.bez-animace .panorama * {
+  animation: none !important;
 }
 
 @keyframes vranaMava {
@@ -734,39 +756,39 @@ svg {
 
 /* Klíčové snímky trajektorií (vygenerované podle tvaru svahu) */
 @keyframes saneJizda {
-  0% { transform: translate(-110px, 195.2px) rotate(0.1deg); opacity: 1; }
-  2% { transform: translate(-101.7px, 195.2px) rotate(0.6deg); opacity: 1; }
-  3.9% { transform: translate(-83.1px, 195.6px) rotate(1.6deg); opacity: 1; }
-  5.9% { transform: translate(-56.3px, 196.6px) rotate(2.9deg); opacity: 1; }
-  7.9% { transform: translate(-22.5px, 198.7px) rotate(4deg); opacity: 1; }
-  9.8% { transform: translate(17.9px, 201.7px) rotate(4.1deg); opacity: 1; }
-  11.8% { transform: translate(64.4px, 204.5px) rotate(2.7deg); opacity: 1; }
-  13.8% { transform: translate(116.6px, 205.8px) rotate(-0.1deg); opacity: 1; }
-  15.7% { transform: translate(174.4px, 204.3px) rotate(-2.8deg); opacity: 1; }
-  17.7% { transform: translate(237.4px, 200.7px) rotate(-3.2deg); opacity: 1; }
-  19.7% { transform: translate(305.6px, 198.4px) rotate(-0.2deg); opacity: 1; }
-  21.6% { transform: translate(378.7px, 201.3px) rotate(4.6deg); opacity: 1; }
-  23.6% { transform: translate(456.6px, 209.8px) rotate(7.1deg); opacity: 1; }
-  25.6% { transform: translate(539.2px, 219.4px) rotate(5.6deg); opacity: 1; }
-  27.5% { transform: translate(626.4px, 226.1px) rotate(3.7deg); opacity: 1; }
+  0% { transform: translate(-820px, 203.8px) rotate(2.7deg); opacity: 1; }
+  2% { transform: translate(-793.5px, 204.7px) rotate(1.4deg); opacity: 1; }
+  3.9% { transform: translate(-745.1px, 204.7px) rotate(-1.4deg); opacity: 1; }
+  5.9% { transform: translate(-682.4px, 201.6px) rotate(-3.9deg); opacity: 1; }
+  7.9% { transform: translate(-608.2px, 196.6px) rotate(-3deg); opacity: 1; }
+  9.8% { transform: translate(-524px, 195.3px) rotate(1.5deg); opacity: 1; }
+  11.8% { transform: translate(-430.9px, 200.7px) rotate(4.1deg); opacity: 1; }
+  13.8% { transform: translate(-329.7px, 205px) rotate(0deg); opacity: 1; }
+  15.7% { transform: translate(-221px, 200.1px) rotate(-4.1deg); opacity: 1; }
+  17.7% { transform: translate(-105.2px, 195.2px) rotate(0.3deg); opacity: 1; }
+  19.7% { transform: translate(17.2px, 201.6px) rotate(4.1deg); opacity: 1; }
+  21.6% { transform: translate(145.8px, 205.4px) rotate(-1.6deg); opacity: 1; }
+  23.6% { transform: translate(280.5px, 198.8px) rotate(-1.6deg); opacity: 1; }
+  25.6% { transform: translate(420.9px, 205.4px) rotate(6.5deg); opacity: 1; }
+  27.5% { transform: translate(566.8px, 221.9px) rotate(4.7deg); opacity: 1; }
   29.5% { transform: translate(718px, 233.5px) rotate(6.5deg); opacity: 1; }
   31% { transform: translate(718px, 233.5px) rotate(6.5deg); opacity: 1; }
-  31.9% { transform: translate(745.2px, 225px) rotate(-37.9deg); opacity: 1; }
-  32.9% { transform: translate(785.1px, 208px) rotate(-5.6deg); opacity: 1; }
-  33.8% { transform: translate(831.7px, 221.9px) rotate(34.5deg); opacity: 1; }
-  34.7% { transform: translate(883.2px, 264.5px) rotate(12.4deg); opacity: 1; }
-  35.6% { transform: translate(938.8px, 275.6px) rotate(9.8deg); opacity: 1; }
-  36.6% { transform: translate(997.9px, 283.4px) rotate(5.1deg); opacity: 1; }
-  37.5% { transform: translate(1060px, 286.4px) rotate(0.6deg); opacity: 1; }
-  38.4% { transform: translate(1124.8px, 285.8px) rotate(-1deg); opacity: 1; }
-  39.4% { transform: translate(1192.1px, 285.4px) rotate(0.8deg); opacity: 1; }
-  40.3% { transform: translate(1261.7px, 288.4px) rotate(3.9deg); opacity: 1; }
-  41.2% { transform: translate(1333.4px, 294.2px) rotate(4.7deg); opacity: 1; }
-  42.1% { transform: translate(1407.1px, 298.7px) rotate(1.7deg); opacity: 1; }
-  43.1% { transform: translate(1482.7px, 298px) rotate(-2.6deg); opacity: 1; }
-  44% { transform: translate(1560px, 293.2px) rotate(-3.8deg); opacity: 1; }
-  44.1%, 99.9% { transform: translate(1560px, 293.2px) rotate(-3.8deg); opacity: 0; }
-  100% { transform: translate(-110px, 195.2px) rotate(0.1deg); opacity: 0; }
+  31.9% { transform: translate(767.9px, 212.1px) rotate(-20.9deg); opacity: 1; }
+  32.9% { transform: translate(840.9px, 228.9px) rotate(39.6deg); opacity: 1; }
+  33.8% { transform: translate(926.1px, 273.3px) rotate(10.6deg); opacity: 1; }
+  34.7% { transform: translate(1020.5px, 285.1px) rotate(3.3deg); opacity: 1; }
+  35.6% { transform: translate(1122.4px, 285.8px) rotate(-1deg); opacity: 1; }
+  36.6% { transform: translate(1230.5px, 286.6px) rotate(2.6deg); opacity: 1; }
+  37.5% { transform: translate(1344.2px, 295.1px) rotate(4.5deg); opacity: 1; }
+  38.4% { transform: translate(1463px, 298.7px) rotate(-1.6deg); opacity: 1; }
+  39.4% { transform: translate(1586.2px, 291.6px) rotate(-3.1deg); opacity: 1; }
+  40.3% { transform: translate(1713.7px, 291.8px) rotate(3.3deg); opacity: 1; }
+  41.2% { transform: translate(1845px, 299.7px) rotate(1.4deg); opacity: 1; }
+  42.1% { transform: translate(1980px, 294.9px) rotate(-4.1deg); opacity: 1; }
+  43.1% { transform: translate(2118.4px, 290.4px) rotate(1.7deg); opacity: 1; }
+  44% { transform: translate(2260px, 298.8px) rotate(2.6deg); opacity: 1; }
+  44.1%, 99.9% { transform: translate(2260px, 298.8px) rotate(2.6deg); opacity: 0; }
+  100% { transform: translate(-820px, 203.8px) rotate(2.7deg); opacity: 0; }
 }
 @keyframes klukSnezen {
   0%, 29.5% { transform: none; opacity: 1; }
@@ -815,30 +837,30 @@ svg {
   71.5%, 100% { transform: translate(130px, 66.9px) scale(1) rotate(720deg); opacity: 0; }
 }
 @keyframes yettiChuze {
-  0%, 55% { transform: translate(1580px, 291.9px); }
-  56.5% { transform: translate(1515px, 296.2px); }
-  58% { transform: translate(1450px, 299px); }
-  59.5% { transform: translate(1385px, 297.8px); }
-  61% { transform: translate(1320px, 293.1px); }
-  62.5% { transform: translate(1255px, 287.9px); }
-  64% { transform: translate(1190px, 285.4px); }
-  65.5% { transform: translate(1125px, 285.8px); }
-  67% { transform: translate(1060px, 286.4px); }
-  68.5% { transform: translate(995px, 283.2px); }
+  0%, 50% { transform: translate(2260px, 298.8px); }
+  52% { transform: translate(2127px, 290.7px); }
+  54% { transform: translate(1994px, 293.9px); }
+  56% { transform: translate(1861px, 299.9px); }
+  58% { transform: translate(1728px, 292.7px); }
+  60% { transform: translate(1595px, 291.2px); }
+  62% { transform: translate(1462px, 298.7px); }
+  64% { transform: translate(1329px, 293.8px); }
+  66% { transform: translate(1196px, 285.5px); }
+  68% { transform: translate(1063px, 286.4px); }
   70% { transform: translate(930px, 274.1px); }
   79% { transform: translate(930px, 274.1px); }
-  80.8% { transform: translate(838.3px, 254.5px); }
-  82.5% { transform: translate(746.7px, 237.1px); }
-  84.2% { transform: translate(655px, 227.9px); }
-  86% { transform: translate(563.3px, 221.6px); }
-  87.8% { transform: translate(471.7px, 211.7px); }
-  89.5% { transform: translate(380px, 201.4px); }
-  91.2% { transform: translate(288.3px, 198.6px); }
-  93% { transform: translate(196.7px, 203.1px); }
-  94.8% { transform: translate(105px, 205.7px); }
-  96.5% { transform: translate(13.3px, 201.3px); }
-  98.2% { transform: translate(-78.3px, 195.7px); }
-  100% { transform: translate(-170px, 196.8px); }
+  80.8% { transform: translate(780.8px, 242.7px); }
+  82.5% { transform: translate(631.7px, 226.4px); }
+  84.2% { transform: translate(482.5px, 213px); }
+  86% { transform: translate(333.3px, 198.8px); }
+  87.8% { transform: translate(184.2px, 203.8px); }
+  89.5% { transform: translate(35px, 202.9px); }
+  91.2% { transform: translate(-114.2px, 195.2px); }
+  93% { transform: translate(-263.3px, 203px); }
+  94.8% { transform: translate(-412.5px, 201.9px); }
+  96.5% { transform: translate(-561.7px, 195.1px); }
+  98.2% { transform: translate(-710.8px, 203.3px); }
+  100% { transform: translate(-860px, 201.4px); }
 }
 @keyframes yettiRuka {
   0%, 70% { transform: rotate(0); }
@@ -946,12 +968,6 @@ svg {
 .karta__ikona svg {
   width: 1.9rem;
   height: 1.9rem;
-}
-
-.karta__ikona--zelena {
-  background: radial-gradient(circle at 35% 30%, #3f9a67, var(--jedle) 55%, var(--jedle-tmava));
-  color: #f6efe0;
-  --ikona-oci: var(--jedle-tmava);
 }
 
 .karta__ikona--zlata {
@@ -1068,94 +1084,6 @@ svg {
   font-size: .9rem;
 }
 
-.formular__mrizka {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: end;
-  gap: .75rem;
-}
-
-.formular__mezi {
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 3.1rem;
-  color: var(--cervena);
-}
-
-.formular__mezi svg {
-  width: 1.7rem;
-  height: 1.7rem;
-}
-
-.formular__spodek {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-/* Vlastní zaškrtávátko (skutečný input zůstává ovladatelný klávesnicí) */
-.zaskrtavatko {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: .65rem;
-  min-height: 44px;
-  font-weight: 600;
-  cursor: pointer;
-  user-select: none;
-}
-
-.zaskrtavatko input {
-  position: absolute;
-  opacity: 0;
-  width: 1.6rem;
-  height: 1.6rem;
-  margin: 0;
-  cursor: pointer;
-}
-
-.zaskrtavatko__box {
-  display: grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 2px solid var(--jedle);
-  border-radius: 7px;
-  background: #fffdf8;
-  color: #fff;
-  transition: background-color .15s ease, border-color .15s ease;
-}
-
-.zaskrtavatko__box svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  opacity: 0;
-  transform: scale(.4);
-  transition: opacity .15s ease, transform .2s cubic-bezier(.3, 1.6, .5, 1);
-}
-
-.zaskrtavatko input:checked + .zaskrtavatko__box {
-  background: var(--jedle);
-}
-
-.zaskrtavatko input:checked + .zaskrtavatko__box svg {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.zaskrtavatko input:focus-visible + .zaskrtavatko__box {
-  outline: 3px solid var(--fokus-tmavy);
-  outline-offset: 3px;
-}
-
-.zaskrtavatko:hover .zaskrtavatko__box {
-  border-color: var(--zlata-tmava);
-}
-
 /* ---------- 10) Tlačítka ---------- */
 .tlacitko {
   position: relative;
@@ -1249,18 +1177,6 @@ svg {
 
 .tlacitko--hlavni:hover {
   box-shadow: 0 10px 26px rgba(138, 14, 23, .5), 0 0 22px rgba(243, 210, 122, .45);
-}
-
-.tlacitko--zelene {
-  color: #fff;
-  border-color: var(--zlata);
-  background: linear-gradient(135deg, #3a8f5f 0%, var(--jedle) 55%, var(--jedle-tmava) 100%);
-  box-shadow: 0 6px 16px rgba(18, 61, 37, .35);
-  text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
-}
-
-.tlacitko--zelene:hover {
-  box-shadow: 0 10px 22px rgba(18, 61, 37, .45), 0 0 0 4px rgba(243, 210, 122, .3);
 }
 
 .tlacitko--vedlejsi {
@@ -1436,77 +1352,7 @@ svg {
   color: var(--cervena);
 }
 
-/* ---------- 12) Výjimky ---------- */
-.vyjimky {
-  display: grid;
-  gap: .6rem;
-  margin: 1.4rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vyjimka {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  padding: .5rem .5rem .5rem 1rem;
-  border: 1px solid var(--smetana-okraj);
-  border-left: 5px solid var(--cervena);
-  border-radius: var(--zaobleni-male);
-  background: #fffdf8;
-  animation: vyjimkaPrichod .4s ease both;
-}
-
-.vyjimka--obousmerna {
-  border-left-color: var(--jedle);
-}
-
-.vyjimka__osoby {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.vyjimka__jmeno {
-  font-family: var(--pismo-nadpis);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-.vyjimka__sipka {
-  width: 1.4rem;
-  height: 1.4rem;
-  color: var(--cervena);
-}
-
-.vyjimka--obousmerna .vyjimka__sipka {
-  color: var(--jedle);
-}
-
-.vyjimka__typ {
-  padding: .12rem .6rem;
-  border-radius: 999px;
-  background: #fde7e9;
-  color: var(--cervena-tmava);
-  font-size: .78rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.vyjimka--obousmerna .vyjimka__typ {
-  background: #e3f1e8;
-  color: var(--jedle-tmava);
-}
-
-@keyframes vyjimkaPrichod {
-  from { opacity: 0; transform: translateX(-10px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* ---------- 13) Losování ---------- */
+/* ---------- 12) Losování ---------- */
 .stav-losovani {
   display: flex;
   align-items: center;
@@ -1596,7 +1442,7 @@ svg {
   color: #7a0c15;
 }
 
-/* ---------- 14) Odhalení ---------- */
+/* ---------- 13) Odhalení ---------- */
 .podnadpis {
   margin: 1.8rem 0 .8rem;
   color: var(--jedle-tmava);
@@ -1665,60 +1511,7 @@ svg {
   to { transform: scale(1); }
 }
 
-/* ---------- 15) Pravidla ---------- */
-.pravidla {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem;
-  margin-top: 1.5rem;
-}
-
-.pravidlo {
-  position: relative;
-  display: flex;
-  gap: 1rem;
-  padding: 1.2rem;
-  border: 1px solid var(--smetana-okraj);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .6);
-}
-
-.pravidlo p {
-  color: var(--text-jemny);
-}
-
-.pravidlo strong {
-  color: var(--text);
-}
-
-.pravidlo__ikona {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  flex: 0 0 3rem;
-  border-radius: 14px;
-  color: #fff;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, .15);
-}
-
-.pravidlo__ikona svg {
-  width: 1.6rem;
-  height: 1.6rem;
-}
-
-.pravidlo__ikona--cervena { background: linear-gradient(135deg, #e23446, var(--cervena-tmava)); --ikona-dirka: #b3141f; }
-.pravidlo__ikona--zelena { background: linear-gradient(135deg, #3a8f5f, var(--jedle-tmava)); --ikona-plamen: var(--zlata-svetla); }
-.pravidlo__ikona--modra { background: linear-gradient(135deg, var(--noc-svetla), var(--noc)); --ikona-pecet: var(--cervena-svetla); }
-.pravidlo__ikona--zlata { background: linear-gradient(135deg, #f3d27a, var(--zlata-tmava)); color: #3a2604; }
-
-.pravidlo__nadpis {
-  margin-bottom: .35rem;
-  color: var(--jedle-tmava);
-  font-size: 1.2rem;
-}
-
-/* ---------- 16) Ozdobné oddělovače ---------- */
+/* ---------- 14) Ozdobné oddělovače ---------- */
 .oddelovac {
   display: flex;
   align-items: center;
@@ -1745,23 +1538,12 @@ svg {
   filter: drop-shadow(0 0 8px rgba(243, 210, 122, .6));
 }
 
-.oddelovac__stred--pernicek {
-  color: #c07a3a;
-  --ikona-poleva: #fff6e6;
-  filter: drop-shadow(0 0 6px rgba(255, 200, 140, .4));
-}
-
 .oddelovac__stred--vlocka {
   color: #dff2ff;
   filter: drop-shadow(0 0 8px rgba(160, 215, 255, .7));
 }
 
-.oddelovac__stred--sob {
-  color: #b07a4a;
-  --ikona-oci: #2b1a0c;
-}
-
-/* ---------- 17) Patička ---------- */
+/* ---------- 15) Patička ---------- */
 .paticka {
   position: relative;
   z-index: 2;
@@ -1803,7 +1585,7 @@ svg {
   color: var(--zlata-svetla);
 }
 
-/* ---------- 18) Toasty (hlášky) ---------- */
+/* ---------- 16) Toasty (hlášky) ---------- */
 .toasty {
   position: fixed;
   right: 1rem;
@@ -1885,7 +1667,7 @@ svg {
   to { opacity: 0; transform: translateX(30px); }
 }
 
-/* ---------- 19) Potvrzovací modální okno ---------- */
+/* ---------- 17) Potvrzovací modální okno ---------- */
 .modal {
   position: fixed;
   inset: 0;
@@ -1986,7 +1768,7 @@ svg {
   to { opacity: 1; transform: none; }
 }
 
-/* ---------- 20) Rozbalení dárku a vánoční přání ---------- */
+/* ---------- 18) Rozbalení dárku a vánoční přání ---------- */
 .rozbaleni {
   position: fixed;
   inset: 0;
@@ -2230,15 +2012,11 @@ svg {
   opacity: 0;
 }
 
-/* ---------- 21) Responzivita ---------- */
+/* ---------- 19) Responzivita ---------- */
 @media (max-width: 880px) {
   .mesic {
     top: 112px;
     right: 6%;
-  }
-
-  .pravidla {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2332,26 +2110,12 @@ svg {
     width: 100%;
   }
 
-  .formular__mrizka {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .formular__mezi {
-    display: none;
-  }
-
-  .formular__spodek .tlacitko,
   .losovani__akce .tlacitko {
     width: 100%;
   }
 
   .tlacitko {
     white-space: normal;
-  }
-
-  .pravidlo {
-    flex-direction: column;
-    padding: 1rem;
   }
 
   .prani {
@@ -2384,9 +2148,10 @@ svg {
   }
 }
 
-/* ---------- 22) Omezený pohyb: vše klidné ---------- */
+/* ---------- 20) Omezený pohyb: vše klidné ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *,
+  /* animace krajiny se řídí vlastním přepínačem v horní liště, proto je výjimkou */
+  *:not(.panorama *),
   *::before,
   *::after {
     animation-duration: .001ms !important;
@@ -2400,17 +2165,12 @@ svg {
   .zarovka__zare,
   .zarovka__sklo,
   .banka,
-  .okenko,
-  .p-anim,
-  .yetti__chuze,
-  .sala-vlaje,
-  .vrany,
-  .vrana-mava {
+  .okenko {
     animation: none !important;
   }
 }
 
-/* ---------- 23) Režim vysokého kontrastu ---------- */
+/* ---------- 21) Režim vysokého kontrastu ---------- */
 @media (forced-colors: active) {
   .tlacitko,
   .pole,
